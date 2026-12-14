@@ -41,7 +41,10 @@ h1 small{font-weight:400;color:var(--sub);font-size:13px;margin-left:8px}
 .seg button{border:0;background:var(--panel);padding:6px 12px;cursor:pointer;min-height:36px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
 label.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
-.tabs{display:flex;gap:4px;padding:0 16px}
+.tabs{display:flex;gap:4px;padding:0 16px;position:sticky;top:0;z-index:30;background:var(--board);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+#roleNote{margin:6px 16px 0;padding:6px 10px;background:#fff7ed;border:1px solid #f08a24;border-radius:6px;font-size:13px}
+#roleNote .btn{margin-left:8px;min-height:28px;padding:2px 10px}
+.jump{margin-left:12px}.jump .btn{min-height:24px;padding:0 8px;font-size:12px;margin-left:4px}
 .tabs button{border:0;background:none;padding:8px 14px;border-bottom:3px solid transparent;cursor:pointer;color:var(--sub)}
 .tabs button[aria-selected="true"]{border-color:var(--ink);color:var(--ink);font-weight:700}
 
@@ -113,7 +116,7 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .note{font-size:12px;color:var(--sub);margin:4px 0}
 body.quiet #main p.note:not(:has(button,input,select,.warn,strong)){display:none}
 body.quiet #main .fig p.note{display:block}
-.savebar{position:sticky;top:0;z-index:5;background:#fff;padding:6px 0;border-bottom:1px solid #e5e7eb;margin-bottom:6px}
+.savebar{position:sticky;top:42px;z-index:5;background:#fff;padding:6px 0;border-bottom:1px solid #e5e7eb;margin-bottom:6px}
 .btn.save{font-size:15px;padding:10px 18px;font-weight:700}
 .btn.save.dirty{background:#b0453a;color:#fff;border-color:#b0453a;animation:pulse 1.2s infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(176,69,58,.5)}50%{box-shadow:0 0 0 8px rgba(176,69,58,0)}}
@@ -293,7 +296,7 @@ function sampleJobs(){
     ].map(j=>({...j,sample:true,no:''}));
 }
 
-const APP_VER='v3.9（12/14 版）'; // 版の後ろに作成時刻。公開ページがこの表示になっていれば最新
+const APP_VER='v3.9（12/14 18:53版）'; // 版の後ろに作成時刻。公開ページがこの表示になっていれば最新
 const SUPS0=['田中耕平','平野喜太穂','原昌浩','佐藤恒夫','丸山誠司'], HAN0=['太田裕介','吉田勝広','河野豊','渡辺旭','吉田雪也','境忠昌'];
 // 実行予定予算の経費（扇屋の見積書 49-014 の組み方）：法定福利費＝労務費×16%、建退共＝延べ人数×320円×加入率80%、諸経費＝直接工事費×10%、安全衛生経費＝労務費×10%
 const BUD0={houtei:0.16,kentai:320,kentaiRate:0.8,sho:0.10,anzen:0.10,arari:0.35};
@@ -301,7 +304,7 @@ const pf=v=>parseFloat(v)||0;
 const tl=t=>t.kind+(t.spec?'　'+t.spec:''); // 工種＋名称・規格
 // 更新履歴（① 設計書の下に出す）。新しい版を上に足す
 const HISTORY=[
- ['v3.9','2026-11-20',['監督を実名に（田中耕平・平野喜太穂・原昌浩・佐藤恒夫・丸山誠司）','施工班を追加（太田裕介・吉田勝広・河野豊・渡辺旭・吉田雪也・境忠昌）。① 設計書で工種ごとに選べ、同じ班が同じ日に2現場へ入ると警告','歩掛りを2段階に：ATLUSの人工がある工種はATLUS、無い工種は標準積算。ATLUSや扇屋書式の見積書を取り込むと、工種は1行のまま、代価表・明細表の一番上のページにある名称・規格ごとの内訳（数量・人工・参考日数）を ③ 実行予算に「参考」として出す（例：簡易法枠工 → ラス張工／鉄筋・組立枠設置工／アンカー工／法枠吹付工／モルタル吹付工）。原価・見積・工程は工種1行で計算。⑤ 計画工程には、内訳を帯の下の刻みと「工程の内訳（参考）」の表で出す','ATLUSの行の人件費は「ATLUSの人工×人日単価」に（日数×人数の切上げで膨らまないように。工程の日数だけ切り上げる）','③ と ④ を入れ替え：③ 実行予算 → ④ 見積。実行予算は見積の前に積み上げる「実行予定予算」','実行予算に経費と粗利：法定福利費（見積書の労務費×16%）、建退共（延べ人数×320円×加入率80%）、諸経費（直接工事費×％・調整しろ）、安全衛生経費（見積書の労務費×10%）、粗利（取込元の金額がある案件は、見積を取込元に合わせて粗利を結果として出す。％を入れると 原価÷(1－粗利率) に切り替わる。取込元が無い案件の初期値は35%）','実行予算に「設計書にない項目」（直人・材料費・機械費）と、入れ忘れ確認の警告','④ 見積の画面を扇屋の見積書（49-014）の「本工事費表」と同じ並びに（名称・規格／数量／単位／単価／金額／備考、うち材料費・うち労務費、現場管理費、諸経費、端数調整、工事金額、消費税相当額、合計）','④ 見積は常に ③ 実行予算と同じ数字（直接工事費・現場管理費・諸経費・端数調整・工事金額）。万円未満の切捨ては最後に1回だけ。取り込んだ見積書の金額は参考として表示','ATLUS NEXT（と扇屋書式の見積書）の取込画面から、変えない項目（見出し行・列の指定・プレビュー・コード・日進量）を外した','「データ・設定」に、案件を選んで消す機能（複数まとめて可）','⑤ 計画工程を「2週間工程表」と「8週工程表」の2つに：案件→工種→代価表の内訳の順に並べ、帯の上に名称・日付・日数・人数を2段で書く（監督ごとの帯は「監督別」に残した）。Excelの工程表にも内訳の行','内訳の日数は「人工÷人数」を1日単位に切り上げ、その合計を工種の日数にした（金額は工種1行で計算）','ATLUSの直接工事費計（千円未満切捨て）に合わせる端数処理を追加：蘇原飛鳥町は 1,089,507 → 1,089,000','共有：案件・歩掛り・設定をGoogleスプレッドシートに置き、みんなで同じデータを使える（開いたときに読み、変えたあと数秒で保存。だれかが先に更新していたら上書きせず知らせる）。ヘッダーの「共有」から','岩戸観音（49-014）は、共有スプレッドシートの初期データとして最初から入る（アプリ本体には実データを入れない）','③ 実行予算で、ATLUSの人工で計算している工種と代価表の内訳のうち、標準積算基準書に歩掛りがあるものに、その日当り施工量と日数を参考として表示','Excelを読み書きする部品をこのページの中に入れた（Edgeや社内のネットワークで外のサイトから部品を読めず、Excelの取込ができないことがあったため）。通信なしでもExcelの取込・出力ができる','迷わないように整理：開いたら最初にトップページを出す。トップに「はじめに」の3つのボタン（設計書を取り込む・手入力で作る・練習用で試す）。たまに使うボタン（説明・ことば・Excel出力・設定）は「メニュー」にまとめた。更新履歴はたたんで1行に','トップページ（案件一覧）へ戻りやすくした：左上に「🏠 トップへ」、タブの先頭に「🏠 トップ（案件一覧）」、題名を押しても戻る','案件が1つも無い端末では、練習用の案件（架空の数字の見本）を最初から入れておくようにした。取込先には練習用の案件を出さない','ヘッダーに「見る人」（営業・監督・幹部でタブを絞る）、「説明を出す／隠す」、「ことば」を追加。案件一覧に承認待ちの一覧と「練習用の案件を入れる」を追加。③ に数字の出どころの色（設計書＝紺、扇屋の率・単価＝橙、手入力＝緑）を追加','案件ごとの画面の上に「進み具合」を追加：設計書 → 実行予算を確定 → 承認 → 見積書 → 監督 → 実績 の6段階と、次にやることのボタン','③ 実行予算に「お金の内訳」の帯を追加：見積の金額を、人件費・材料費・機械・粗利・現場管理費・諸経費に色分け。掛け率を変えると帯が動く','説明の絵を追加（トップページ、③ 実行予算、⑤ 計画工程、⑥ 実施工程）。見出しを押すとたためる','掛け率を4つに：材料費・労務費それぞれに「見積用」と「原価用」。見積用は ④ 見積の金額（取込元の金額から、材料・労務の割引分を引く）、原価用は ③ の原価に効く。労務費の原価用を入れると、人件費＝取込元の労務費×率 になる（空欄なら人工×自社の人日単価）','③ 実行予算：材料費の掛け率を追加。取込元（ATLUS・見積書）の材料単価に一律の率（例：80%）を掛けて材料費にする。全案件の既定と、この案件だけの率を入れられる','③ 実行予算：材料費に扇屋の仕入請求書の単価を使えるようにした。工種の下の「材料の内訳」で、材料の行ごとに請求書の単価の候補から選ぶ（選ばなければ取込元の単価のまま）。単価の表はExcel「材料単価一覧」から読み込み、共有スプレッドシートに入る','③ 実行予算：工種のすぐ下に「参考：標準積算」を表示（工種が基準書にあればその日数、無ければ代価表の内訳のうち基準書に歩掛りがある行を並べる。内訳を開かなくても見える）','実行予算の承認：営業担当が ③ で確定 → 幹部が暗証番号で承認すると電子判子が付く。確定後は数字を動かせず、後から内容が変わると判子が無効になる。承認の記録は共有スプレッドシートの「承認記録」シートに残る','このページの下に更新履歴']],
+ ['v3.9','2026-11-20',['監督を実名に（田中耕平・平野喜太穂・原昌浩・佐藤恒夫・丸山誠司）','施工班を追加（太田裕介・吉田勝広・河野豊・渡辺旭・吉田雪也・境忠昌）。① 設計書で工種ごとに選べ、同じ班が同じ日に2現場へ入ると警告','歩掛りを2段階に：ATLUSの人工がある工種はATLUS、無い工種は標準積算。ATLUSや扇屋書式の見積書を取り込むと、工種は1行のまま、代価表・明細表の一番上のページにある名称・規格ごとの内訳（数量・人工・参考日数）を ③ 実行予算に「参考」として出す（例：簡易法枠工 → ラス張工／鉄筋・組立枠設置工／アンカー工／法枠吹付工／モルタル吹付工）。原価・見積・工程は工種1行で計算。⑤ 計画工程には、内訳を帯の下の刻みと「工程の内訳（参考）」の表で出す','ATLUSの行の人件費は「ATLUSの人工×人日単価」に（日数×人数の切上げで膨らまないように。工程の日数だけ切り上げる）','③ と ④ を入れ替え：③ 実行予算 → ④ 見積。実行予算は見積の前に積み上げる「実行予定予算」','実行予算に経費と粗利：法定福利費（見積書の労務費×16%）、建退共（延べ人数×320円×加入率80%）、諸経費（直接工事費×％・調整しろ）、安全衛生経費（見積書の労務費×10%）、粗利（取込元の金額がある案件は、見積を取込元に合わせて粗利を結果として出す。％を入れると 原価÷(1－粗利率) に切り替わる。取込元が無い案件の初期値は35%）','実行予算に「設計書にない項目」（直人・材料費・機械費）と、入れ忘れ確認の警告','④ 見積の画面を扇屋の見積書（49-014）の「本工事費表」と同じ並びに（名称・規格／数量／単位／単価／金額／備考、うち材料費・うち労務費、現場管理費、諸経費、端数調整、工事金額、消費税相当額、合計）','④ 見積は常に ③ 実行予算と同じ数字（直接工事費・現場管理費・諸経費・端数調整・工事金額）。万円未満の切捨ては最後に1回だけ。取り込んだ見積書の金額は参考として表示','ATLUS NEXT（と扇屋書式の見積書）の取込画面から、変えない項目（見出し行・列の指定・プレビュー・コード・日進量）を外した','「データ・設定」に、案件を選んで消す機能（複数まとめて可）','⑤ 計画工程を「2週間工程表」と「8週工程表」の2つに：案件→工種→代価表の内訳の順に並べ、帯の上に名称・日付・日数・人数を2段で書く（監督ごとの帯は「監督別」に残した）。Excelの工程表にも内訳の行','内訳の日数は「人工÷人数」を1日単位に切り上げ、その合計を工種の日数にした（金額は工種1行で計算）','ATLUSの直接工事費計（千円未満切捨て）に合わせる端数処理を追加：蘇原飛鳥町は 1,089,507 → 1,089,000','共有：案件・歩掛り・設定をGoogleスプレッドシートに置き、みんなで同じデータを使える（開いたときに読み、変えたあと数秒で保存。だれかが先に更新していたら上書きせず知らせる）。ヘッダーの「共有」から','岩戸観音（49-014）は、共有スプレッドシートの初期データとして最初から入る（アプリ本体には実データを入れない）','③ 実行予算で、ATLUSの人工で計算している工種と代価表の内訳のうち、標準積算基準書に歩掛りがあるものに、その日当り施工量と日数を参考として表示','工程の画面から ①〜④ に戻りやすくした：タブ（トップ・①〜⑥）は下へ送っても画面の上に残る。工程表の案件の行に「① 設計書・③ 実行予算・④ 見積」のボタン。「見る人」でタブを絞っているときは、隠れているタブと戻し方を出す','開発中に入れた「案件を一度全部消す」仕掛けを外した（古いバックアップを読み込むと案件が消えるおそれがあったため）。初めて開く端末は今までどおり案件なしで始まる','Excelを読み書きする部品をこのページの中に入れた（Edgeや社内のネットワークで外のサイトから部品を読めず、Excelの取込ができないことがあったため）。通信なしでもExcelの取込・出力ができる','迷わないように整理：開いたら最初にトップページを出す。トップに「はじめに」の3つのボタン（設計書を取り込む・手入力で作る・練習用で試す）。たまに使うボタン（説明・ことば・Excel出力・設定）は「メニュー」にまとめた。更新履歴はたたんで1行に','トップページ（案件一覧）へ戻りやすくした：左上に「🏠 トップへ」、タブの先頭に「🏠 トップ（案件一覧）」、題名を押しても戻る','案件が1つも無い端末では、練習用の案件（架空の数字の見本）を最初から入れておくようにした。取込先には練習用の案件を出さない','ヘッダーに「見る人」（営業・監督・幹部でタブを絞る）、「説明を出す／隠す」、「ことば」を追加。案件一覧に承認待ちの一覧と「練習用の案件を入れる」を追加。③ に数字の出どころの色（設計書＝紺、扇屋の率・単価＝橙、手入力＝緑）を追加','案件ごとの画面の上に「進み具合」を追加：設計書 → 実行予算を確定 → 承認 → 見積書 → 監督 → 実績 の6段階と、次にやることのボタン','③ 実行予算に「お金の内訳」の帯を追加：見積の金額を、人件費・材料費・機械・粗利・現場管理費・諸経費に色分け。掛け率を変えると帯が動く','説明の絵を追加（トップページ、③ 実行予算、⑤ 計画工程、⑥ 実施工程）。見出しを押すとたためる','掛け率を4つに：材料費・労務費それぞれに「見積用」と「原価用」。見積用は ④ 見積の金額（取込元の金額から、材料・労務の割引分を引く）、原価用は ③ の原価に効く。労務費の原価用を入れると、人件費＝取込元の労務費×率 になる（空欄なら人工×自社の人日単価）','③ 実行予算：材料費の掛け率を追加。取込元（ATLUS・見積書）の材料単価に一律の率（例：80%）を掛けて材料費にする。全案件の既定と、この案件だけの率を入れられる','③ 実行予算：材料費に扇屋の仕入請求書の単価を使えるようにした。工種の下の「材料の内訳」で、材料の行ごとに請求書の単価の候補から選ぶ（選ばなければ取込元の単価のまま）。単価の表はExcel「材料単価一覧」から読み込み、共有スプレッドシートに入る','③ 実行予算：工種のすぐ下に「参考：標準積算」を表示（工種が基準書にあればその日数、無ければ代価表の内訳のうち基準書に歩掛りがある行を並べる。内訳を開かなくても見える）','実行予算の承認：営業担当が ③ で確定 → 幹部が暗証番号で承認すると電子判子が付く。確定後は数字を動かせず、後から内容が変わると判子が無効になる。承認の記録は共有スプレッドシートの「承認記録」シートに残る','このページの下に更新履歴']],
  ['v3.8 まで','〜2026-11-20',['施工班の固定をやめ、監督5人が現場ごとに人数を付ける体制に','日数は歩掛×人数だけで決まるように（難易度・監督による係数を廃止）','土曜を稼働日に（休みは日曜のみ）、案件に着手予定を追加','出面の読み込み（スプレッドシート／Excel）と、出面から実績を入れる機能','画面を 設計書→歩掛り→見積→実行予算→計画工程→実施工程 の流れ順に','Excel出力（扇屋書式の見積書・実行予算書・工程表）と一式全部出力（zip）']]
 ];
 function historyHtml(){return `<details id="hist" style="margin-top:22px;border-top:1px solid var(--line);padding-top:8px"><summary class="u" style="cursor:pointer">更新履歴（押すと開く）　いちばん新しい版：${esc(APP_VER)}</summary>${HISTORY.map(([v,d,items],i)=>`<details style="margin:4px 0"><summary><strong>${esc(v)}</strong>　<span class="u">${esc(d)}</span></summary><ul style="margin:4px 0 8px;padding-left:22px;font-size:13px">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`).join('')}</details>`}
@@ -364,7 +367,6 @@ function migrate(){
   }
   d.forEach(x=>{if(!S.bugakari.some(b=>b.kind===x.kind)) S.bugakari.push(x)});
   if(!S.samplesCleared){S.jobs=S.jobs.filter(j=>!(j.sample||/（見本）$/.test(j.name||''))); S.samplesCleared=true;}
-  if(!S.wipe20261120){S.jobs=[]; S.wipe20261120=true;} // 2026-11-20 洋輔の依頼で案件を一度全部消す（1回だけ）
   if(!S.seedIwado){ if(!S.jobs.some(j=>j.no==='49-014')) SEED_JOBS.forEach(x=>{const j=JSON.parse(JSON.stringify(x)); j.id=uid(); j.tasks.forEach(t=>{t.id=uid()}); const st=toS(nextWork(today()+7)); j.startPlan=st; if(j.tasks[0]) j.tasks[0].start=st; S.jobs.push(j)}); S.seedIwado=true; }
   S.jobs.forEach(j=>{if(j.no===undefined) j.no=''; if(!j.tags) j.tags=[]; if(!j.extra) j.extra=[]; if(!j.diff) j.diff='B'; if(!j.dist) j.dist='B'; if(j.due===undefined) j.due=''; if(!j.addr) j.addr='';
     j.tasks.forEach(t=>{if(ren[t.kind]&&!bk(t.kind)) t.kind=ren[t.kind]; if(t.lock===undefined) t.lock=false; if(t.price===undefined) t.price=''});});
@@ -419,7 +421,7 @@ function migrate(){
 function load(){
   let fresh=false;
   try{let r=localStorage.getItem(KEY)||localStorage.getItem('ohgiya-koutei-v2'); if(r) S=JSON.parse(r)}catch(e){}
-  if(!S){S=sample();fresh=true}
+  if(!S){S=sample();S.jobs=[];fresh=true}
   if(!S.bugakari) S.bugakari=sampleMaster();
   if(!S.holiday) S.holiday='sun';
   migrate();
@@ -512,7 +514,7 @@ function renderSched(){
    h+=`<div class="row">${lab(`${esc(staff.name)}<span class="u">日ごとの必要人数</span>`,staff.over.length?' bad':'')}<div class="track" style="width:${W}px;height:32px">${inner}</div></div>`}
   const jobs=active().filter(j=>span(j)).sort((a,b)=>span(a)[0]-span(b)[0]||String(a.no||'').localeCompare(String(b.no||'')));
   jobs.forEach(j=>{const sp=span(j);
-    h+=`<div class="row sect"><div class="lab" style="width:${LW+W}px;flex:0 0 ${LW+W}px;position:static;font-size:14px;color:var(--ink)"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${jc(j)};margin-right:6px"></span>${esc(jl(j))}<span class="u" style="display:inline;margin-left:10px">${md(sp[0])}〜${md(sp[1])}・${esc(j.status)}・主担当 ${esc(j.sup||'未定')}</span></div></div>`;
+    h+=`<div class="row sect"><div class="lab" style="width:${LW+W}px;flex:0 0 ${LW+W}px;position:static;font-size:14px;color:var(--ink)"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${jc(j)};margin-right:6px"></span>${esc(jl(j))}<span class="u" style="display:inline;margin-left:10px">${md(sp[0])}〜${md(sp[1])}・${esc(j.status)}・主担当 ${esc(j.sup||'未定')}</span>${jumpBtns(j)}</div></div>`;
     j.tasks.forEach(tk=>{ if(!tk.start||!tk.end) return; const a0=toN(tk.start), b0=toN(tk.end), m=menOf(tk), who=esc(tk.crew||j.sup||'監督未定')+(tk.han?'・'+esc(tk.han):'');
       h+=`<div class="row">${lab(`<strong style="font-size:13px">${esc(tk.kind)}</strong>`)}<div class="track" style="width:${W}px;height:46px">${bg}${bar(j,a0,b0+1,esc(tl(tk)),`${md(a0)}〜${md(b0)}・${wdays(a0,b0)}日・${m}人・${who}`,true,46)}</div></div>`;
       refSegs(tk).forEach(g=>{
@@ -2375,7 +2377,20 @@ const ROLES={all:['すべて',null],sales:['営業',['design','mst','bud','est',
 function applyRole(){ const r=ROLES[S.role]?S.role:'all', allow=ROLES[r][1];
   Object.entries(TABS).forEach(([k,id])=>{const b=$(id); if(b) b.style.display=!allow||allow.includes(k)?'':'none'});
   const sel=$('roleSel'); if(sel&&sel.value!==r) sel.value=r;
-  if(allow&&!allow.includes(V.tab)){ V.tab=r==='sup'?'board':'jobs'; Object.values(TABS).forEach(x=>$(x).setAttribute('aria-selected',String(x===TABS[V.tab]))); return true } return false; }
+  if(allow&&!allow.includes(V.tab)){ V.tab=r==='sup'?'board':'jobs'; Object.values(TABS).forEach(x=>$(x).setAttribute('aria-selected',String(x===TABS[V.tab]))); roleNote(); return true } roleNote(); return false; }
+// ---------- 迷わないための道しるべ ----------
+// 1) 見る人でタブを絞っているときは、隠れているタブがあることと、戻し方をタブのすぐ下に出す
+function roleNote(){ const r=ROLES[S.role]?S.role:'all', allow=ROLES[r][1]; let n=$('roleNote');
+  if(!allow){ if(n) n.remove(); return }
+  if(!n){ n=document.createElement('div'); n.id='roleNote'; document.querySelector('.tabs').after(n) }
+  const hid=[...document.querySelectorAll('.tabs [role=tab]')].filter(b=>b.style.display==='none').map(b=>b.textContent.trim());
+  n.innerHTML=`いまは「${esc(ROLES[r][0])}」向けの表示です。${hid.map(esc).join('・')} は隠れています。<button type="button" class="btn" id="roleAll">すべてのタブを出す</button>`; }
+// 2) 工程表の案件の行から、その案件の ①設計書・③実行予算・④見積 へ行く
+function jumpBtns(j){ const allow=ROLES[ROLES[S.role]?S.role:'all'][1];
+  return '<span class="jump">'+[['design','① 設計書'],['bud','③ 実行予算'],['est','④ 見積']].filter(([k])=>!allow||allow.includes(k)).map(([k,l])=>`<button type="button" class="btn" data-jump="${k}" data-jid="${j.id}" title="この案件の ${l} を開く">${l}</button>`).join('')+'</span>'; }
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('#roleAll,[data-jump]'); if(!t) return;
+  if(t.id==='roleAll'){ S.role='all'; save(); render(); return }
+  V.bud=t.dataset.jid; goTab(t.dataset.jump); window.scrollTo(0,0); });
 // 幹部向け：承認待ちの一覧（承認待ちがあれば誰にでも出す）
 function apprWaitList(){ const w=S.jobs.filter(j=>apprOf(j).state==='fixed'&&!apprChanged(j)); if(!w.length) return S.role==='boss'?'<p class="note" id="apprWait"><strong>承認待ちの案件はありません。</strong></p>':'';
   return `<div id="apprWait" style="margin:0 0 12px;padding:10px 12px;border:2px solid #f08a24;border-radius:8px;background:#fff7ed"><strong>承認待ち ${w.length}件</strong>${w.map(j=>{const a=apprOf(j); return `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px"><span>${esc(jl(j))}</span><span class="u">工事金額 ${yen(a.kouji||0)}円　作成 ${esc(a.sales||'')}（${esc(a.fixedAt||'')}）</span><button type="button" class="btn primary" data-apprgo="${j.id}">中身を見て承認する</button></div>`}).join('')}</div>`; }
