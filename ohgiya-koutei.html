@@ -53,25 +53,33 @@ header label.f{flex-direction:row;align-items:center}
 dialog>form{display:flex;flex-direction:column;max-height:calc(92vh - 2px)}
 dialog>form>.db{flex:1 1 auto;min-height:0;max-height:none}
 #main h3,#apprBox{scroll-margin-top:56px}
-#main .mst h3{background:#24405F;color:#fff;font-size:17px;line-height:1.4;padding:8px 12px;border-left:8px solid #F08A24;border-radius:4px;margin:18px 0 8px!important}
-#main .mst .tt>thead th{background:rgba(47,111,176,.16);color:var(--ink);font-weight:700;border-bottom:2px solid #24405F;padding:6px 5px;vertical-align:bottom}
+:root{--hd:#2F5D50;--hdtx:#fff;--hdbar:#2F5D50;--refhd:#75847F;--th:#DFEAE5;--sum:#EDF4F0;--sub1:#F4F8F6;--subbar:#8DB0A2;--cA:transparent;--cJ:#FFFBEA;--cAh:#CFE0D8;--cJh:#F6EBBE}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--th:rgba(141,176,162,.22);--sum:rgba(141,176,162,.14);--sub1:rgba(141,176,162,.1);--cJ:rgba(246,235,190,.12)}}
+:root[data-theme="dark"]{--th:rgba(141,176,162,.22);--sum:rgba(141,176,162,.14);--sub1:rgba(141,176,162,.1);--cJ:rgba(246,235,190,.12)}
+#main .mst h3{background:var(--hd);color:var(--hdtx);font-size:17px;line-height:1.4;padding:8px 12px;border-left:8px solid var(--hdbar);border-radius:4px;margin:18px 0 8px!important}
+#main .mst .tt>thead th{background:var(--th);color:var(--ink);font-weight:700;border-bottom:2px solid var(--hd);padding:6px 5px;vertical-align:bottom}
 #main .mst .tt>thead th .u{font-weight:400}
 #main .mst .tt th.num{text-align:right}
-#main .mst .tt>tfoot td{background:rgba(240,138,36,.14);border-top:2px solid #24405F;padding:7px 5px}
-#main .sec{border:2px solid #24405F;border-radius:8px;margin:0 0 22px;padding:0 12px 10px;background:var(--panel)}
+#main .mst .tt>tfoot td{background:var(--sum);border-top:2px solid var(--hd);padding:7px 5px}
+#main .sec{border:2px solid var(--hd);border-radius:8px;margin:0 0 22px;padding:0 12px 10px;background:var(--panel)}
 #main .mst .sec>h3:first-child{margin:0 -12px 10px!important;border-radius:5px 5px 0 0}
+#main .sec .cA{background:var(--cA)}
+#main .sec .cJ{background:var(--cJ)}
+#main .mst .tt>thead th.cA{background:var(--cAh);color:#1F2B2E}
+#main .mst .tt>thead th.cJ{background:var(--cJh);color:#1F2B2E}
 #main .sec.ref{border-color:#7C898C}
-#main .mst .sec.ref>h3:first-child{background:#66757A;border-left-color:#B9C3C6}
+#main .mst .sec.ref>h3:first-child{background:var(--refhd);border-left-color:#B9C3C6}
 #main .sec .kn{font-size:15px;font-weight:700}
 #main .sec1>.ttw>.tt>tbody>tr>td{border-top:2px solid var(--line);padding-top:7px;padding-bottom:7px}
-#main .sec details{border:1px solid var(--line);border-left:4px solid #6E93B8;border-radius:4px;margin:5px 0!important;background:var(--panel)}
-#main .sec details>summary{padding:4px 8px;background:rgba(47,111,176,.07);color:var(--ink)}
-#main .sec details>summary::marker{color:#24405F}
+#main .sec details{border:1px solid var(--line);border-left:4px solid var(--subbar);border-radius:4px;margin:5px 0!important;background:var(--panel)}
+#main .sec details>*{box-sizing:border-box}
+#main .sec details>summary{padding:4px 8px;background:var(--sub1);color:var(--ink)}
+#main .sec details>summary::marker{color:var(--hd)}
 #main .sec details[open]>summary{border-bottom:1px solid var(--line);font-weight:700}
 #main .sec details>:not(summary){margin-left:8px!important;margin-right:8px}
 #main .sec details table thead th{background:rgba(94,107,109,.14);color:var(--ink);font-weight:700;border-bottom:1px solid var(--sub);padding:4px 5px;text-align:left}
 #main .sec details table thead th.num{text-align:right}
-#main .sec3>.ttw>.tt tr.big td{background:rgba(47,111,176,.09);border-top:1px solid #6E93B8}
+#main .sec3>.ttw>.tt tr.big td{background:var(--sub1);border-top:1px solid var(--subbar)}
 #main .sec3>.ttw>.tt>tfoot td{font-size:17px}
 @media print{#main .mst h3,#main .mst .tt>thead th,#main .mst .tt>tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 #saveState{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
@@ -84,7 +92,7 @@ dialog>form>.db{flex:1 1 auto;min-height:0;max-height:none}
 #roleNote .btn{margin-left:8px;min-height:28px;padding:2px 10px}
 .jump{margin-left:12px}.jump .btn{min-height:24px;padding:0 8px;font-size:12px;margin-left:4px}
 .tabs button{border:0;background:none;padding:8px 14px;border-bottom:3px solid transparent;cursor:pointer;color:var(--sub)}
-.tabs button[aria-selected="true"]{background:#24405F;border-color:#F08A24;color:#fff;font-weight:700;border-radius:6px 6px 0 0}
+.tabs button[aria-selected="true"]{background:var(--hd);border-color:var(--hdbar);color:var(--hdtx);font-weight:700;border-radius:6px 6px 0 0}
 
 #alerts{margin:8px 16px;padding:10px 12px;border-left:4px solid var(--bad);background:var(--panel);border-radius:0 6px 6px 0;font-size:14px}
 #alerts.ok{border-color:var(--sub);color:var(--sub)}
@@ -338,7 +346,7 @@ function sampleJobs(){
     ].map(j=>({...j,sample:true,no:''}));
 }
 
-const APP_VER='v3.9（12/16 22:23版）'; // 版の後ろに作成時刻。公開ページがこの表示になっていれば最新
+const APP_VER='v3.9（12/16 23:05版）'; // 版の後ろに作成時刻。公開ページがこの表示になっていれば最新
 const SUPS0=['田中耕平','平野喜太穂','原昌浩','佐藤恒夫','丸山誠司'], HAN0=['太田裕介','吉田勝広','河野豊','渡辺旭','吉田雪也','境忠昌'];
 // 実行予定予算の経費（扇屋の見積書 49-014 の組み方）：法定福利費＝労務費×16%、建退共＝延べ人数×320円×加入率80%、諸経費＝直接工事費×10%、安全衛生経費＝労務費×10%
 const BUD0={houtei:0.16,kentai:320,kentaiRate:0.8,sho:0.10,anzen:0.10,arari:0.35};
@@ -346,7 +354,7 @@ const pf=v=>parseFloat(v)||0;
 const tl=t=>t.kind+(t.spec?'　'+t.spec:''); // 工種＋名称・規格
 // 更新履歴（① 設計書の下に出す）。新しい版を上に足す
 const HISTORY=[
- ['v3.9','2026-12-16',['【22:23版】いま開いているタブを紺で塗った。次に行くタブを囲んでいたオレンジの四角はやめた（② を開いているのに ③ が選ばれているように見えていた）','【22:23版】進み具合の帯の「いまここ」を「次にやること」に直した（開いている画面のことではなく、工事の段階のことなので）','【22:23版】③ 実行予算を4つの枠に分けた：1．設計書の工種／2．設計書にない項目／3．経費と粗利／参考：ATLUS。見出しを紺の帯（ATLUSは灰色の帯）にした','【22:23版】表の列の見出しに水色、小計に薄い橙の色を付けた（①〜④・配置ルールの表も同じ）','【22:23版】③ の工種の名前を太字にして、工種ごとの境の線を太くした','【22:23版】材料の内訳・機械の内訳・代価表の内訳を、左に青い線の付いた枠に入れた','【22:16版】③ のATLUSの表に見出しを付けた：材料費・人件費・機械の内訳と代価表に「名称・規格／数量／単価（円）／金額（円）」と計を出す','【22:16版】③ のATLUSの表の数量を小数3桁まで出すようにした（0.1 t のように丸めていて、単価を掛けても金額と合わなかった）','【22:16版】③ のATLUSと自社の比較表に、どの金額か（設計書の金額・上の ③ の小計）と単位を書いた','【22:16版】代価表に「何㎡当りの数量と金額か」を書いた','【22:16版】代価表が2ページに分かれているとき、同じ号が2つ並んでいたのを1つにまとめて見せるようにした','【21:49版】設計書にない項目：材料費の欄に「単価を選ぶ」、機械費の欄に「リース料を選ぶ」を置いた。項目の名前は自由に打ち、値段だけを検索して入れる','【21:49版】設計書にない項目：1つの項目に、材料と機械をいくつでも足せるようにした（数量・台数・日数から合計を出す）','【21:36版】材料：単価表と仕入先の見積書の単価を読み込めるようにした（「単価表のExcelを読み込む」）','【21:36版】材料：設計書を取り込むと、単価表に同じ材料（種類・寸法・材質が同じもの）があれば、その単価に自動で差し替えるようにした','【21:36版】材料：値段の違う候補が残るときは勝手に決めず、「要確認」と出してプルダウンで選ぶようにした','【21:36版】材料：単価表に無い材料は、取込元（ATLUSなど）の単価の80%で原価に入れるようにした（率は掛け率の欄で変えられる）','【21:36版】材料：前からある案件も「この案件の材料を単価表で差し替える」で同じようにできる。確定・承認済みの案件は変わらない','【21:36版】材料：選んだ単価を案件の中に控えるようにした（単価表を新しくしても、確定済みの案件の金額は動かない）','【21:36版】機械：工種の下に「機械の内訳」を足し、リース料をプルダウンで選べるようにした（大きさが近い機械を上に出す。日極・月極、台数・日数、補償と基本管理も計算）','【21:36版】機械：設計書に無い機械も、工種に足せるようにした','【21:36版】検索して選ぶ窓を作った（機械と材料。「ユンボ」「空気圧縮機」のような別の呼び方でも見つかる）','【21:36版】設計書にない項目：機械・材料を検索して選べるようにした。これまでどおり名前も金額も自由に打てる','【21:36版】Excelの実行予算書の「材料の内訳」に、選んだ単価の出どころとリース料を出すようにした（仕入先の名前は出さない）','【11:03版】共有：接続先のURLを別のスプレッドシートに替えると、端末の案件が消えることがあったのを直した（案件は残し、新しい接続先へ送る）','【11:03版】共有：接続先が変わったときは、送る前に確認を出すようにした（やめると前の接続先に戻る）','【11:03版】共有：新しい接続先にある同じ案件のほうが古いときは、黙って置き換えず「確認が必要」と知らせるようにした']],
+ ['v3.9','2026-12-16',['【23:05版】見出しの帯・開いているタブ・表の色を深緑にそろえた。自社の単価のように直せる列だけ薄い黄色にした','【22:48版】③ に「4．ATLUS（市場単価）と自社の単価」を足した：材料ごとに市場単価と自社の単価を左右に並べ、差も出す','【22:48版】③ の4で、自社の単価をその場で打ち替えられるようにした。「ATLUSの何%」で入れることもできる','【22:48版】③ の4で、単価表に無い材料をATLUSの何%にするか（標準80%）と、人件費をATLUSの何%にするかを変えられるようにした','【22:48版】③ の4で、値段の違う候補がある材料は、候補のボタンを押すだけで決められるようにした','【22:48版】③ の4に、工種ごとの人件費・機械のATLUSと自社の金額も並べた','【22:48版】③ の一番下のATLUSの表は「見るだけ」と分かる見出しにした','【22:43版】② で、設計書の人工と扇屋の表とで日数が2倍以上違う工種に「見ておく」と出すようにした','【22:43版】③ の材料・機械の内訳の選ぶ欄が縦に太かったのを詰めた','【22:43版】② 歩掛りを作り直した：上に「この工事の日数」（工種ごとの日数・出し方・このままでいいか）を出し、入力の表はその下にたたんだ','【22:43版】② の一番上に、直すところがあるか・次にどこへ進むかを1行で出すようにした','【22:43版】② の表：工種の名前が途中で切れないように広げ、単位や人数の欄を詰めた。2つあった保存のボタンを1つにした','【22:43版】② の表：この工事では使っていない欄（設計書の人工・材料を使うとき）を薄い字にした','【22:43版】② の表に、全部の案件で共通の表であることを書いた','【22:23版】いま開いているタブを紺で塗った。次に行くタブを囲んでいたオレンジの四角はやめた（② を開いているのに ③ が選ばれているように見えていた）','【22:23版】進み具合の帯の「いまここ」を「次にやること」に直した（開いている画面のことではなく、工事の段階のことなので）','【22:23版】③ 実行予算を4つの枠に分けた：1．設計書の工種／2．設計書にない項目／3．経費と粗利／参考：ATLUS。見出しを紺の帯（ATLUSは灰色の帯）にした','【22:23版】表の列の見出しに水色、小計に薄い橙の色を付けた（①〜④・配置ルールの表も同じ）','【22:23版】③ の工種の名前を太字にして、工種ごとの境の線を太くした','【22:23版】材料の内訳・機械の内訳・代価表の内訳を、左に青い線の付いた枠に入れた','【22:16版】③ のATLUSの表に見出しを付けた：材料費・人件費・機械の内訳と代価表に「名称・規格／数量／単価（円）／金額（円）」と計を出す','【22:16版】③ のATLUSの表の数量を小数3桁まで出すようにした（0.1 t のように丸めていて、単価を掛けても金額と合わなかった）','【22:16版】③ のATLUSと自社の比較表に、どの金額か（設計書の金額・上の ③ の小計）と単位を書いた','【22:16版】代価表に「何㎡当りの数量と金額か」を書いた','【22:16版】代価表が2ページに分かれているとき、同じ号が2つ並んでいたのを1つにまとめて見せるようにした','【21:49版】設計書にない項目：材料費の欄に「単価を選ぶ」、機械費の欄に「リース料を選ぶ」を置いた。項目の名前は自由に打ち、値段だけを検索して入れる','【21:49版】設計書にない項目：1つの項目に、材料と機械をいくつでも足せるようにした（数量・台数・日数から合計を出す）','【21:36版】材料：単価表と仕入先の見積書の単価を読み込めるようにした（「単価表のExcelを読み込む」）','【21:36版】材料：設計書を取り込むと、単価表に同じ材料（種類・寸法・材質が同じもの）があれば、その単価に自動で差し替えるようにした','【21:36版】材料：値段の違う候補が残るときは勝手に決めず、「要確認」と出してプルダウンで選ぶようにした','【21:36版】材料：単価表に無い材料は、取込元（ATLUSなど）の単価の80%で原価に入れるようにした（率は掛け率の欄で変えられる）','【21:36版】材料：前からある案件も「この案件の材料を単価表で差し替える」で同じようにできる。確定・承認済みの案件は変わらない','【21:36版】材料：選んだ単価を案件の中に控えるようにした（単価表を新しくしても、確定済みの案件の金額は動かない）','【21:36版】機械：工種の下に「機械の内訳」を足し、リース料をプルダウンで選べるようにした（大きさが近い機械を上に出す。日極・月極、台数・日数、補償と基本管理も計算）','【21:36版】機械：設計書に無い機械も、工種に足せるようにした','【21:36版】検索して選ぶ窓を作った（機械と材料。「ユンボ」「空気圧縮機」のような別の呼び方でも見つかる）','【21:36版】設計書にない項目：機械・材料を検索して選べるようにした。これまでどおり名前も金額も自由に打てる','【21:36版】Excelの実行予算書の「材料の内訳」に、選んだ単価の出どころとリース料を出すようにした（仕入先の名前は出さない）','【11:03版】共有：接続先のURLを別のスプレッドシートに替えると、端末の案件が消えることがあったのを直した（案件は残し、新しい接続先へ送る）','【11:03版】共有：接続先が変わったときは、送る前に確認を出すようにした（やめると前の接続先に戻る）','【11:03版】共有：新しい接続先にある同じ案件のほうが古いときは、黙って置き換えず「確認が必要」と知らせるようにした']],
  ['v3.9','2026-12-15',['【08:48版】② 歩掛り：「保存して反映」を押さずに別の画面や別の案件へ移っても、直した数字が消えないようにした（自動で保存して工程・予算に反映する）','【08:48版】スマホの幅では、進み具合の帯を「次にやること」の行だけにした（6つの箱が2段になって場所を取っていた）','【08:31版】更新履歴を1件1行に書き直し、日ごとの件数と、これまでの直しの合計を出すようにした','【08:24版】Excelの実行予算書に「4．掛け率」を足した（材料費・労務費の見積用と原価用の率、どこで決めた率か）','【08:24版】Excelの実行予算書に「5．材料の内訳」を足した（品名・規格・数量・取込元の単価と金額・使う単価・原価に入れる金額・単価の出どころ、材料費の計と取込元との差）','【08:24版】Excelの見積書には掛け率と内訳を出さないことにした（客先に出す紙のため）。仕入先名はExcelにも出さない','【08:24版】実行予算書のExcelを書き出して、内訳の計が小計の材料費と合うかを確かめる試験を足した（tests/t27.py）','【08:24版】更新履歴を日付ごとに分け、新しい日を上に出すようにした（これまでは 11/20 の中に混ざっていた）','【08:24版】更新履歴をメニューからも開けるようにした。いちばん新しい日は開いた状態で出す','【08:24版】使い方の手順書（Word）を、いまの画面に合わせて新しく作った（画面の絵9枚。アプリの外の資料）','【07:30版】次に押すところが橙に光るようにした：別の画面にいるときは行き先のタブと「次へ」のボタン','【07:30版】その画面でできるときは、押すボタンそのものが光る（設計書を取り込む／確定して承認を依頼／承認する／見積書をExcelに）','【07:30版】③ 実行予算に「この画面の中」へ飛ぶボタンを足した（確定・承認／1．工種／2．設計書にない項目／3．経費と粗利）','【07:30版】上の段の右に「この端末に保存済み（時刻）」を出すようにした','【07:30版】絵の説明は、1つたたむとほかの画面の絵もたたむようにした','【07:30版】「データ・設定」の、データの移し替えと「案件を全部消す」を「たまに使うもの」にたたんだ','【07:30版】スマホの幅（390）で ③ 実行予算と ⑥ 実施工程を開き、横にはみ出さないことを確かめた','【07:12版】タブは最初から全部出すようにした（「見る人」でタブを絞る切替を画面から外した）','【07:12版】監督・営業・幹部に絞っていた端末も、開き直すと全部のタブが出るようにした','【07:12版】「共有」の画面で、合言葉の欄がURLの欄と重なっていたのを直した','【07:12版】「データ・設定」の画面でも同じ重なりを直した（長い欄は1行まるごと使う）','【07:12版】「データ・設定」の下で「設定を保存」のボタンが切れていたのを直した','【07:12版】Excel出力のボタンをメニューから出して、上の段に置いた','【07:06版】進み具合の帯：1〜6の数字をやめ、どのタブでやるかを書いた（番号が ①〜⑥ のタブと2種類あって紛らわしかった）','【07:06版】進み具合の帯を ② 歩掛りの画面にも出すようにした','【07:06版】③ 実行予算の掛け率を、ふだんは1行にたたんだ（「変える」で8つの欄が開く）','【07:06版】掛け率の欄を、お金の内訳の帯のすぐ下へ移した','【07:06版】② 歩掛りの長い説明を「歩掛りの決まり方（くわしい説明）」にたたんだ','【07:06版】取込の画面に、取り込めるExcelの種類（3つ）と、取り込むまでの流れを書いた','【07:06版】上の段を、どの画面でも同じ並びにした。案件の選択と工程表の操作は2段目にまとめた','【07:06版】「メニュー」のボタンの高さが隣とずれていたのを直した']],
  ['v3.9','2026-12-14',['機械・車両：② 歩掛りの機械・車両の日額が0円の工種は、取込元の代価表の機械費をそのまま原価に入れるようにした（取込で新しくできた工種の機械費が0円になっていた）','練習用の案件の工程が、③ 実行予算の日数どおりの帯になるようにした','取り込めないときの理由を「取り込む」ボタンの横に出すようにした（押しても何も起きないように見えていた）','横に長い表の上に「この表は右に続きます」と出すようにした','練習用の案件は、トップの「要調整」に数えないようにした','案件一覧の絞り込み「進行中」を「完了以外」に言い換えた','入れ忘れの確認を、赤い警告から落ち着いた色の「入れ忘れの確認：よく足す項目」にした','監督が決まっていない工種の知らせに、どこで直すか（① 設計書で担当監督を選ぶ）を書いた','ATLUSのExcelで、数量調書（労材機集計表）のシートが無いものも取り込めるようにした（「取り込める行がありません」で止まっていた）','数量調書が無いExcelを取り込むとき、人工と材料を代価表から拾うことを取込の画面に出すようにした','工程の画面から ①〜④ に戻りやすくした：タブ（トップ・①〜⑥）は下へ送っても画面の上に残る','工程表の案件の行に「① 設計書」「③ 実行予算」「④ 見積」へ飛ぶボタンを足した','「見る人」でタブを絞っているときに、隠れているタブがあることと「すべてのタブを出す」を出すようにした','開発中に入れた「案件を一度全部消す」仕掛けを外した（古いバックアップを読み込むと案件が消えるおそれがあった）','初めて開く端末は、見本の実案件を入れずに空から始めるようにした','Excelを読み書きする部品をこのページの中に入れた（Edgeや社内のネットワークで外のサイトが読めないと、Excelの取込・出力ができなかった）','画面を動かして数字を突き合わせる試験を、洋輔のMacで回せるようにした（8本）']],
  ['v3.9','2026-11-20〜12-09',['監督を実名に（田中耕平・平野喜太穂・原昌浩・佐藤恒夫・丸山誠司）','施工班を追加（太田裕介・吉田勝広・河野豊・渡辺旭・吉田雪也・境忠昌）。① 設計書で工種ごとに選べ、同じ班が同じ日に2現場へ入ると警告','歩掛りを2段階に：ATLUSの人工がある工種はATLUS、無い工種は標準積算。ATLUSや扇屋書式の見積書を取り込むと、工種は1行のまま、代価表・明細表の一番上のページにある名称・規格ごとの内訳（数量・人工・参考日数）を ③ 実行予算に「参考」として出す（例：簡易法枠工 → ラス張工／鉄筋・組立枠設置工／アンカー工／法枠吹付工／モルタル吹付工）。原価・見積・工程は工種1行で計算。⑤ 計画工程には、内訳を帯の下の刻みと「工程の内訳（参考）」の表で出す','ATLUSの行の人件費は「ATLUSの人工×人日単価」に（日数×人数の切上げで膨らまないように。工程の日数だけ切り上げる）','③ と ④ を入れ替え：③ 実行予算 → ④ 見積。実行予算は見積の前に積み上げる「実行予定予算」','実行予算に経費と粗利：法定福利費（見積書の労務費×16%）、建退共（延べ人数×320円×加入率80%）、諸経費（直接工事費×％・調整しろ）、安全衛生経費（見積書の労務費×10%）、粗利（取込元の金額がある案件は、見積を取込元に合わせて粗利を結果として出す。％を入れると 原価÷(1－粗利率) に切り替わる。取込元が無い案件の初期値は35%）','実行予算に「設計書にない項目」（直人・材料費・機械費）と、入れ忘れ確認の警告','④ 見積の画面を扇屋の見積書（49-014）の「本工事費表」と同じ並びに（名称・規格／数量／単位／単価／金額／備考、うち材料費・うち労務費、現場管理費、諸経費、端数調整、工事金額、消費税相当額、合計）','④ 見積は常に ③ 実行予算と同じ数字（直接工事費・現場管理費・諸経費・端数調整・工事金額）。万円未満の切捨ては最後に1回だけ。取り込んだ見積書の金額は参考として表示','ATLUS NEXT（と扇屋書式の見積書）の取込画面から、変えない項目（見出し行・列の指定・プレビュー・コード・日進量）を外した','「データ・設定」に、案件を選んで消す機能（複数まとめて可）','⑤ 計画工程を「2週間工程表」と「8週工程表」の2つに：案件→工種→代価表の内訳の順に並べ、帯の上に名称・日付・日数・人数を2段で書く（監督ごとの帯は「監督別」に残した）。Excelの工程表にも内訳の行','内訳の日数は「人工÷人数」を1日単位に切り上げ、その合計を工種の日数にした（金額は工種1行で計算）','ATLUSの直接工事費計（千円未満切捨て）に合わせる端数処理を追加：蘇原飛鳥町は 1,089,507 → 1,089,000','共有：案件・歩掛り・設定をGoogleスプレッドシートに置き、みんなで同じデータを使える（開いたときに読み、変えたあと数秒で保存。だれかが先に更新していたら上書きせず知らせる）。ヘッダーの「共有」から','岩戸観音（49-014）は、共有スプレッドシートの初期データとして最初から入る（アプリ本体には実データを入れない）','③ 実行予算で、ATLUSの人工で計算している工種と代価表の内訳のうち、標準積算基準書に歩掛りがあるものに、その日当り施工量と日数を参考として表示','迷わないように整理：開いたら最初にトップページを出す。トップに「はじめに」の3つのボタン（設計書を取り込む・手入力で作る・練習用で試す）。たまに使うボタン（説明・ことば・Excel出力・設定）は「メニュー」にまとめた。更新履歴はたたんで1行に','トップページ（案件一覧）へ戻りやすくした：左上に「🏠 トップへ」、タブの先頭に「🏠 トップ（案件一覧）」、題名を押しても戻る','案件が1つも無い端末では、練習用の案件（架空の数字の見本）を最初から入れておくようにした。取込先には練習用の案件を出さない','ヘッダーに「見る人」（営業・監督・幹部でタブを絞る）、「説明を出す／隠す」、「ことば」を追加。案件一覧に承認待ちの一覧と「練習用の案件を入れる」を追加。③ に数字の出どころの色（設計書＝紺、扇屋の率・単価＝橙、手入力＝緑）を追加','案件ごとの画面の上に「進み具合」を追加：設計書 → 実行予算を確定 → 承認 → 見積書 → 監督 → 実績 の6段階と、次にやることのボタン','③ 実行予算に「お金の内訳」の帯を追加：見積の金額を、人件費・材料費・機械・粗利・現場管理費・諸経費に色分け。掛け率を変えると帯が動く','説明の絵を追加（トップページ、③ 実行予算、⑤ 計画工程、⑥ 実施工程）。見出しを押すとたためる','掛け率を4つに：材料費・労務費それぞれに「見積用」と「原価用」。見積用は ④ 見積の金額（取込元の金額から、材料・労務の割引分を引く）、原価用は ③ の原価に効く。労務費の原価用を入れると、人件費＝取込元の労務費×率 になる（空欄なら人工×自社の人日単価）','③ 実行予算：材料費の掛け率を追加。取込元（ATLUS・見積書）の材料単価に一律の率（例：80%）を掛けて材料費にする。全案件の既定と、この案件だけの率を入れられる','③ 実行予算：材料費に扇屋の仕入請求書の単価を使えるようにした。工種の下の「材料の内訳」で、材料の行ごとに請求書の単価の候補から選ぶ（選ばなければ取込元の単価のまま）。単価の表はExcel「材料単価一覧」から読み込み、共有スプレッドシートに入る','③ 実行予算：工種のすぐ下に「参考：標準積算」を表示（工種が基準書にあればその日数、無ければ代価表の内訳のうち基準書に歩掛りがある行を並べる。内訳を開かなくても見える）','実行予算の承認：営業担当が ③ で確定 → 幹部が暗証番号で承認すると電子判子が付く。確定後は数字を動かせず、後から内容が変わると判子が無効になる。承認の記録は共有スプレッドシートの「承認記録」シートに残る','このページの下に更新履歴']],
@@ -676,36 +684,52 @@ function renderMaster(){
   const used=k=>S.jobs.reduce((a,j)=>a+j.tasks.filter(t=>t.kind===k).length,0);
   const cj=curJob(), BR=cj?budgetRows(cj):[]; const kanOf=k=>{const r=BR.find(x=>x.t.kind===k&&x.kanDaily);return r?r.kanDaily:0};
   const showAll=V.mstAll||!cj||!cj.tasks.length;
+  // 上＝この工事の日数（見るだけ）、下＝直すための表（たたんでおく）。洋輔の声「間延びしている・何をすればいいか分からない」2026-12-16
+  const R1=BR.map(r=>{ const u=esc(r.u), k=kOf(r.t,cj)||1, sd=r.b&&r.st&&r.st.rate>0?r.st.rate*k*menRatio(r.t):0, sdd=sd&&r.q?Math.max(1,Math.ceil(r.q/sd)):0, kari=!r.an&&r.b&&!r.st?.n&&/仮置き/.test(r.b.src||'');
+    const ng=!r.b?'下の表に無い工種です。① で工種を選び直すか、下の表に足します':!(r.q>0)?'数量が空です。① で入れます':!r.an&&!(sd>0)?'1日の施工量が空です。下の表で入れます':'';
+    const gap=!ng&&r.an&&sdd&&r.days&&Math.abs(r.days-sdd)>=2&&Math.max(r.days,sdd)/Math.min(r.days,sdd)>=2; // 設計書の人工と下の表で日数が2倍以上違う
+    return {r,ng,kari,gap,h:`<tr><td><span class="kn">${esc(r.t.kind||'（工種が未定）')}</span>${r.t.spec?`<span class="u" style="display:block;white-space:normal">${esc(r.t.spec)}</span>`:''}</td><td class="num">${r.q?fmt(r.q)+u:'—'}</td>
+      <td>${r.an?`設計書の人工（ATLUS）<span class="u" style="display:block">${fmt(r.an)}人工 ÷ ${r.men}人${r.t.ref?.length?'（内訳ごとに切上げ）':''}</span>`:`${r.st?.n?'扇屋の実績':'下の表の数字'}<span class="u" style="display:block">${sd?`1日 ${fmt(sd)}${u}（${r.men}人）`:'—'}</span>`}</td>
+      <td class="num"><strong style="font-size:18px">${r.days||'—'}</strong> 日</td>
+      <td class="u" style="white-space:normal">${r.an?(sdd?`${sdd}日（1日 ${fmt(sd)}${u}）`:'—'):'同じ'}</td>
+      <td style="white-space:normal">${ng?`<strong class="warn">直す</strong> <span class="warn">${ng}</span>`:kari?'<strong style="color:#a85a00">見ておく</strong> <span class="u" style="white-space:normal">仮の数字です。分かれば下の表で直します</span>':gap?`<strong style="color:#a85a00">見ておく</strong> <span class="u" style="white-space:normal">下の表だと ${sdd}日で、差が大きいです。どちらが実際に近いか見てください</span>`:'<strong style="color:#2f7d4e">✓ 直すところなし</strong>'}</td></tr>`}; });
+  const nNg=R1.filter(x=>x.ng).length, nKari=R1.filter(x=>!x.ng&&(x.kari||x.gap)).length, goBud=stepsOf(cj||{tasks:[]}).find(s=>!s.d)?.go==='bud', open=V.mstOpen||V.mstAll||!R1.length||R1.some(x=>/下の表/.test(x.ng));
+  const useRate=k=>!BR.some(r=>r.t.kind===k)||BR.some(r=>r.t.kind===k&&!r.an), useMat=k=>!BR.some(r=>r.t.kind===k)||BR.some(r=>r.t.kind===k&&!(r.t.mat||[]).some(x=>x.kind==='材料'));
+  const off=' style="opacity:.45" title="この工事では使っていない数字です（設計書の人工・材料を使っています）"';
   $('main').innerHTML=`<div class="mst wide">
-    <div class="bar savebar">${cj?`<strong style="font-size:16px">${esc(jl(cj))}</strong>`:''}<span class="u">${showAll?'全工種を表示中':'この案件の工種だけ表示中'}</span><label class="chk" style="margin-left:8px"><input type="checkbox" id="mAll"${V.mstAll?' checked':''}>全工種（マスタ全体）を表示</label><span style="flex:1"></span><span class="u" id="mState">変更なし</span><button class="btn primary save" id="mSaveTop">💾 保存して工程・予算に反映</button></div>
-    <details class="help"><summary>歩掛りの決まり方（くわしい説明）</summary><p class="note" style="padding:0 10px 6px"><strong>歩掛りは2段階</strong>：ATLUSを取り込んだ工事で、その工種にATLUSの人工があればATLUSを使い（日数＝人工÷人数。③ 実行予算の行で切り替え可）、無ければこの表の標準積算を使います。歩掛りは1班1日の施工量。初期値は国交省 令和7年度 土木工事標準積算基準書（共通編）の「市場単価の1日当り標準施工量」(Ⅰ-14-⑤)と「作業日当り標準作業量」(Ⅰ-14-④)。基準書に無い工種（ワイヤネット・DKドレーン・簡易法枠）は扇屋とATLUSの代価表から人工を拾って1班4人で割った値で、実績を記録すると中央値が採用値になり、工程と実行予算の両方に効きます。歩掛りは「標準人数」で施工したときの日当り量で、現場で人数を変えると日数が人数比で変わります。難易度×監督ランクの係数（配置ルール）も採用値に掛かります。機械・車両日額は吹付機・コンプレッサー・削孔機・車両などの1日あたり（仮置き）、材料単価は数量1単位あたりの材料費（48期台帳の実勢）、見積単価は発注者向けの材工共単価（48期出来高の中央値）です。人日単価は「データ・設定」。</p></details>
-    <div class="ttw"><table class="tt" style="min-width:1100px"><thead><tr><th>工種</th><th>単位</th><th>日当り施工量（標準人数で）</th><th>採用値（実績）</th><th>官 日当り（この工事・ATLUS）</th><th>標準人数</th><th>機械・車両 日額(円)</th><th>材料単価(円/単位)</th><th>見積単価(円/単位)</th><th>出所</th><th>使用</th><th></th></tr></thead><tbody>
-    ${S.bugakari.map((b,i)=>({b,i,inJob:!!(cj&&cj.tasks.some(t=>t.kind===b.kind))})).filter(x=>showAll||x.inJob).sort((a,c)=>(c.inJob-a.inJob)).map(({b,i,inJob})=>{const st=stats(b,cj?cj.tags:[]);const kd=kanOf(b.kind);return `<tr data-i="${i}"${inJob&&showAll?' style="background:#fff8e1"':''}><td><input type="text" class="mk" value="${esc(b.kind)}" aria-label="工種"></td>
-      <td><input type="text" class="mu" value="${esc(b.unit)}" aria-label="単位"></td>
-      <td><input type="number" step="any" min="0" class="mr" value="${esc(b.rate)}" aria-label="歩掛り"></td>
-      <td class="u">${st.n?`${fmt(st.rate)}（${fmt(st.lo)}〜${fmt(st.hi)}）n=${st.n} <button type="button" class="btn" data-act="${i}">実績</button>`:'実績なし'}</td>
-      <td class="u">${kd?`${fmt(Math.round(kd*10)/10)}${esc(b.unit)}/日<span style="display:block">${kd<st.rate*0.8?'自社の方が速い想定':kd>st.rate*1.2?'官の方が速い':'ほぼ同じ'}</span>`:'—'}</td>
-      <td><input type="number" step="1" min="1" class="mn" value="${esc(b.men||4)}" aria-label="標準人数" style="width:60px"></td>
-      <td><input type="number" step="1000" min="0" class="mc" value="${esc(b.mach||0)}" aria-label="機械・車両日額" style="width:100px"></td>
-      <td><input type="number" step="any" min="0" class="mm" value="${esc(b.matUnit)}" aria-label="材料単価" style="width:100px"></td>
-      <td><input type="number" step="any" min="0" class="mp" value="${esc(b.price)}" aria-label="見積単価" style="width:100px"></td>
-      <td><input type="text" class="ms" value="${esc(b.src||'')}" aria-label="出所" style="width:150px"></td>
+    ${R1.length?`<div id="mLead" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:8px;border:1px solid ${nNg?'var(--bad)':nKari?'#F08A24':'#2f7d4e'};background:${nNg?'var(--badbg)':nKari?'rgba(240,138,36,.12)':'rgba(47,125,78,.1)'}"><div style="flex:1;min-width:280px"><strong style="font-size:16px">${nNg?`直すところが ${nNg}件 あります`:nKari?`見ておくところが ${nKari}件 あります。日数がおかしくなければ、そのまま進めます`:'直すところはありません。日数を見て、おかしくなければ進みます'}</strong><span class="u" style="display:block;white-space:normal">ここは、工種ごとに何日かかるかを確かめる画面です。ふだんは見るだけで、入力はいりません。</span></div>${goBud?'':'<button class="btn" id="mNext">→ ③ 実行予算へ</button>'}</div>
+    <section class="sec sec1"><h3>1．この工事の日数（見るだけ）</h3>
+    <div class="ttw"><table class="tt" id="mDays" style="min-width:860px;max-width:1180px"><thead><tr><th>工種</th><th class="num">数量</th><th>日数の出し方</th><th class="num">かかる日数</th><th>参考：下の表で出すと</th><th>確認</th></tr></thead><tbody>${R1.map(x=>x.h).join('')}</tbody><tfoot><tr><td>計<span class="u" style="font-weight:400">　1工種ずつ順に進めた場合</span></td><td></td><td></td><td class="num">${BR.reduce((a,r)=>a+(r.days||0),0)} 日</td><td></td><td></td></tr></tfoot></table></div>
+    <p class="u" style="margin:6px 0 0;white-space:normal">人数と、設計書の人工を使うか下の表を使うかは、③ 実行予算の行で変えられます。</p></section>`:'<p class="note">案件を選ぶか、① で工種を入れると、ここに工事の日数が出ます。</p>'}
+    <section class="sec"><h3>${R1.length?'2．':''}歩掛りと単価の表（直すときだけ）</h3>
+    <details id="mBox"${open?' open':''}><summary style="cursor:pointer">${showAll?'全部の工種':'この工事の工種'}の、1日の施工量・人数・単価を直す</summary>
+    <div class="bar savebar"><label class="chk"><input type="checkbox" id="mAll"${V.mstAll?' checked':''}>全部の工種を出す</label><button class="btn" id="mAdd">工種を追加</button><span style="flex:1"></span><span class="u" id="mState">変更なし</span><button class="btn primary save" id="mSave">保存して工程・予算に反映</button></div>
+    <p class="u" style="margin:0 0 6px;white-space:normal"><strong>全部の案件で共通の表です。</strong>直すと、ほかの案件の日数と予算も変わります。別の画面へ移ると自動で保存します。${R1.length&&!showAll?'薄い字の欄は、この工事では使っていません。':''}</p>
+    <div class="ttw"><table class="tt" id="mTbl" style="min-width:1060px"><thead><tr><th style="min-width:230px">工種</th><th>単位</th><th>1日の施工量</th><th>人数</th><th>実績</th><th>機械・車両<span class="u" style="display:block">円／日</span></th><th>材料<span class="u" style="display:block">円／単位</span></th><th>見積単価<span class="u" style="display:block">円／単位</span></th><th style="min-width:170px">出どころ</th><th>使用</th><th></th></tr></thead><tbody>
+    ${S.bugakari.map((b,i)=>({b,i,inJob:!!(cj&&cj.tasks.some(t=>t.kind===b.kind))})).filter(x=>showAll||x.inJob).sort((a,c)=>(c.inJob-a.inJob)).map(({b,i,inJob})=>{const st=stats(b,cj?cj.tags:[]);return `<tr data-i="${i}"${inJob&&showAll?' style="background:#fff8e1"':''}><td><input type="text" class="mk" value="${esc(b.kind)}" title="${esc(b.kind)}" aria-label="工種"></td>
+      <td><input type="text" class="mu" value="${esc(b.unit)}" aria-label="単位" style="width:58px"></td>
+      <td${inJob&&!useRate(b.kind)?off:''}><input type="number" step="any" min="0" class="mr" value="${esc(b.rate)}" aria-label="1日の施工量" style="width:84px"></td>
+      <td><input type="number" step="1" min="1" class="mn" value="${esc(b.men||4)}" aria-label="標準人数" style="width:56px"></td>
+      <td class="u">${st.n?`${fmt(st.rate)}（${st.n}件） <button type="button" class="btn" data-act="${i}" style="padding:0 8px;min-height:28px">見る</button>`:'まだ'}</td>
+      <td><input type="number" step="1000" min="0" class="mc" value="${esc(b.mach||0)}" aria-label="機械・車両日額" style="width:92px"></td>
+      <td${inJob&&!useMat(b.kind)?off:''}><input type="number" step="any" min="0" class="mm" value="${esc(b.matUnit)}" aria-label="材料単価" style="width:92px"></td>
+      <td><input type="number" step="any" min="0" class="mp" value="${esc(b.price)}" aria-label="見積単価" style="width:92px"></td>
+      <td><input type="text" class="ms" value="${esc(b.src||'')}" title="${esc(b.src||'')}" aria-label="出どころ"></td>
       <td class="u">${used(b.kind)}件</td><td><button type="button" class="x" data-mdel="${i}" aria-label="この歩掛りを削除">×</button></td></tr>`}).join('')}
     </tbody></table></div>
-    <div class="bar"><button class="btn" id="mAdd">工種を追加</button><button class="btn primary save" id="mSave">💾 保存して工程・予算に反映</button><span class="u">押すと、工程・見積・予算にすぐ反映します。押さずに別の画面へ移ったときも、自動で保存して反映します。</span><span style="flex:1"></span><button class="btn primary" id="mNext">→ ③ 実行予算へ</button></div>
-    <p class="note">${showAll?'黄色の行＝いま選んでいる案件で使う工種（上に並べています）。':'この案件にない工種（マスタ全体）は上のチェックで表示できます。'}「官 日当り」は、ATLUSの代価表の人工を人数（③で変更）で割って日当りに直したもの。歩掛りそのものは工種のマスタで、工事ごとには持ちません。工事ごとの違いは、難易度×班ランクの係数（配置ルール）と、実績を記録したときの採用値で効きます。</p>
-    <p class="note" id="mMsg"></p></div>`;
+    <p class="note" id="mMsg"></p></details></section>
+    <details class="help"><summary>歩掛りの決まり方（くわしい説明）</summary><p class="note" style="padding:0 10px 6px"><strong>歩掛りは2段階</strong>：ATLUSを取り込んだ工事で、その工種にATLUSの人工があればATLUSを使い（日数＝人工÷人数。③ 実行予算の行で切り替え可）、無ければこの表の標準積算を使います。歩掛りは1班1日の施工量。初期値は国交省 令和7年度 土木工事標準積算基準書（共通編）の「市場単価の1日当り標準施工量」(Ⅰ-14-⑤)と「作業日当り標準作業量」(Ⅰ-14-④)。基準書に無い工種（ワイヤネット・DKドレーン・簡易法枠）は扇屋とATLUSの代価表から人工を拾って1班4人で割った値で、実績を記録すると中央値が採用値になり、工程と実行予算の両方に効きます。歩掛りは「標準人数」で施工したときの日当り量で、現場で人数を変えると日数が人数比で変わります。難易度×監督ランクの係数（配置ルール）も採用値に掛かります。機械・車両日額は吹付機・コンプレッサー・削孔機・車両などの1日あたり（仮置き）、材料単価は数量1単位あたりの材料費（48期台帳の実勢）、見積単価は発注者向けの材工共単価（48期出来高の中央値）です。人日単価は「データ・設定」。</p></details></div>`;
+  if($('mBox')) $('mBox').ontoggle=e=>{V.mstOpen=e.target.open};
   const read=()=>[...document.querySelectorAll('.mst tr[data-i]')].map(tr=>{const o=S.bugakari[+tr.dataset.i]||{};return {i:+tr.dataset.i,kind:tr.querySelector('.mk').value.trim(),unit:tr.querySelector('.mu').value.trim(),rate:parseFloat(tr.querySelector('.mr').value)||0,
     men:parseInt(tr.querySelector('.mn').value)||4,mach:parseFloat(tr.querySelector('.mc').value)||0,crewDay:o.crewDay||0,matUnit:parseFloat(tr.querySelector('.mm').value)||0,price:parseFloat(tr.querySelector('.mp').value)||0,src:tr.querySelector('.ms').value.trim(),actuals:o.actuals||[],codes:o.codes||[]}});
   const strip=rs=>{const out=S.bugakari.map(b=>({...b})); rs.forEach(({i,...b})=>{out[i]=b}); return out};
   $('mAll').onchange=e=>{V.mstAll=e.target.checked;renderMaster()};
-  $('mAdd').onclick=()=>{S.bugakari=strip(read());S.bugakari.push({kind:'',unit:'',rate:0,men:4,mach:0,crewDay:0,matUnit:0,price:0,src:'手入力',actuals:[],codes:[]});V.mstAll=true;renderMaster()};
+  $('mAdd').onclick=()=>{S.bugakari=strip(read());S.bugakari.push({kind:'',unit:'',rate:0,men:4,mach:0,crewDay:0,matUnit:0,price:0,src:'手入力',actuals:[],codes:[]});V.mstAll=true;renderMaster(); const n=[...document.querySelectorAll('#mTbl .mk')].pop(); if(n) n.focus()};
   document.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=()=>{S.bugakari=strip(read());S.bugakari.splice(+b.dataset.mdel,1);renderMaster()});
   document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>openActuals(+b.dataset.act));
-  const markDirty=()=>{['mSave','mSaveTop'].forEach(id=>{const b=$(id); if(b){b.classList.add('dirty'); b.textContent='⚠ 未保存の変更あり → 保存して工程・予算に反映'}}); const st=$('mState'); if(st){st.textContent='未保存の変更があります'; st.style.color='var(--bad,#b0453a)'}};
+  const markDirty=()=>{['mSave','mSaveTop'].forEach(id=>{const b=$(id); if(b){b.classList.add('dirty'); b.textContent='変更あり → 保存して反映'}}); const st=$('mState'); if(st){st.textContent='未保存の変更があります'; st.style.color='var(--bad,#b0453a)'}};
   document.querySelectorAll('.mst tr[data-i] input').forEach(i=>i.addEventListener('input',markDirty));
-  $('mNext').onclick=()=>{ if($('mSave').classList.contains('dirty')&&!confirm('保存していない変更があります。保存せずに移動しますか？')) return; goTab('bud')};
-  $('mSaveTop').onclick=()=>$('mSave').click();
+  if($('mNext')) $('mNext').onclick=()=>{ if($('mSave').classList.contains('dirty')&&!confirm('保存していない変更があります。保存せずに移動しますか？')) return; goTab('bud')};
   $('mSave').onclick=()=>{
     const rows=read();
     rows.forEach(r=>{const o=S.bugakari[r.i]; if(o&&o.kind&&r.kind&&o.kind!==r.kind){
@@ -836,7 +860,7 @@ function renderBudget(){
     <div class="bar"><strong style="font-size:16px">${esc(jl(j))}</strong><span class="u">直接工事費 ${yen(B.directS)}円（${B.auto?(B.optTotal?'取込元の金額＋任意項目':'取込元と同額')+'・粗利 '+p1(B.arariR)+'%':'粗利 '+p1(B.arariR)+'%込み'}）＋ 現場管理費 ${yen(B.genba)}円 ＋ 諸経費 ${yen(B.sho)}円 － 端数 ${yen(-B.hasu)}円 ＝ 実行予定予算 <strong>${yen(B.kouji)}</strong>円（④ 見積の工事金額と同じ）</span><span style="flex:1"></span><button class="btn" id="bXls" title="実行予算書をExcelに">📄 実行予算書をExcelに</button><button class="btn" id="bEdit">工種・数量を直す</button><button class="btn primary" id="bNext">→ ④ 見積へ</button></div>
     ${moneyBand(B)}
     ${matBar(j)}
-    <div class="bar" id="budToc" style="margin:0 0 10px"><span class="u" style="font-size:13px">この画面の中：</span><button type="button" class="btn" data-toc="appr">確定・承認</button><button type="button" class="btn" data-toc="0">1．設計書の工種</button><button type="button" class="btn" data-toc="1">2．設計書にない項目</button><button type="button" class="btn" data-toc="2">3．経費と粗利</button></div>
+    <div class="bar" id="budToc" style="margin:0 0 10px"><span class="u" style="font-size:13px">この画面の中：</span><button type="button" class="btn" data-toc="appr">確定・承認</button><button type="button" class="btn" data-toc="0">1．設計書の工種</button><button type="button" class="btn" data-toc="1">2．設計書にない項目</button><button type="button" class="btn" data-toc="2">3．経費と粗利</button>${j.tasks.some(t=>(t.mat||[]).length)?'<button type="button" class="btn" data-toc="3">4．ATLUSと自社の単価</button>':''}</div>
     ${fig('bud','設計書を見る人と、人・材料・機械に分かれた原価','設計書を、人・材料・機械の原価に分ける','工種ごとに、人件費（人工）、材料費、機械・車両の費用を積み上げます。材料費と労務費は、取込元の金額に掛け率を掛けて出せます。積み上げた原価と見積金額の差が粗利です。',360)}
     ${apprPanel(j)}
     <p class="note">実行予算は「実行予定予算」。見積の前に、ここで原価と見積金額を並べ、経費を積み上げます。取込元（ATLUS・見積書）の金額がある案件は、見積金額を取込元に合わせ、粗利は「見積金額－原価」の結果として出します。ここの直接工事費・現場管理費・諸経費・端数調整・合計が、同じ数字のまま ④ 見積 に並びます（万円未満の切捨ては最後に1回だけ）。歩掛は2段階：ATLUSの人工がある工種はATLUS、無い工種は標準積算（実績があれば実績の中央値）。${j.tags.length?`条件タグ：${esc(j.tags.join(','))}`:''}</p>
@@ -886,7 +910,7 @@ function renderBudget(){
       <tr><td>端数調整（最後に万円未満切捨）</td><td class="num">${yen(B.hasu)}</td></tr>
     </tbody><tfoot><tr><td>実行予定予算 ＝ ④ 見積の工事金額（税抜）</td><td class="num">${yen(B.kouji)}</td></tr></tfoot></table></div>
     <p class="note">④ 見積の工事金額（税抜）も同じ <strong>${yen(T.est)}</strong>円です。直接工事費の原価 ${yen(B.genka)}円との差は <strong class="${B.kouji-B.genka<0?'warn':''}">${yen(B.kouji-B.genka)}</strong>円（粗利＋現場管理費＋諸経費）。法定福利費16%・安全衛生経費10%は見積書に出す値なので、見積書の労務費に掛けています（取込元がある案件は労材機集計の人件費）。率と単価は全案件共通（扇屋の見積書 49-014 の組み方：16%・320円・加入率80%・10%）。${j.atlas?.kouji?`取り込んだ見積書の工事金額は ${yen(j.atlas.kouji)}円（差 ${yen(B.kouji-j.atlas.kouji)}円）。`:''}${kan?`取込元の直接工事費（官 金額の合計）は ${yen(kan)}円。`:''}</p>
-    </section>${j.atlas?`<section class="sec ref">${atlasPanel(j,rows)}</section>`:''}
+    </section>${cmpPanel(j,rows)}${j.atlas?`<section class="sec ref">${atlasPanel(j,rows)}</section>`:''}
   </div>`;
   const re=()=>{save();renderBudget()};
   document.querySelectorAll('[data-men]').forEach(x=>x.onchange=()=>{j.tasks[+x.dataset.men].men=Math.max(1,parseInt(x.value)||1);applyJob(j);re()});
@@ -909,6 +933,41 @@ function renderBudget(){
   bindMat(j); bindAppr(j); lockBudget(j);
 }
 
+// ---------- ③ 4．ATLUS（市場単価）と自社の単価をならべて、その場で直す（洋輔の希望 2026-12-16） ----------
+// 材料は、同じ名称・規格・単位・単価で、同じ決め方の行を1行にまとめて見せる（複数の工種に出るもの）。直すと、まとめた行の全部に効く
+const cmpSrc=j=>j.atlas&&!j.atlas.kouji?'ATLUS（市場単価）':'設計書の単価';
+function cmpGroups(j){ const G={}; j.tasks.forEach(t=>(t.mat||[]).forEach(x=>{ if(x.kind!=='材料') return; const k=[x.name,x.spec,x.unit,x.price,x.sel||'',x.sp||'',x.up||'',x.off?1:0].join('|'); (G[k]=G[k]||{x,L:[],T:new Set()}).L.push(x); G[k].T.add(t.kind) })); return Object.values(G) }
+function cmpPanel(j,rows){ const G=cmpGroups(j), rate=matRateOf(j), pc=mPct(rate), SL=cmpSrc(j), many=j.tasks.length>1, r1=v=>Math.round(v*10)/10;
+  const noMat=rows.filter(r=>r.mat>0&&!(r.t.mat||[]).some(x=>x.kind==='材料')); if(!G.length&&!rows.some(r=>(r.t.mat||[]).length)) return '';
+  const dif=(a,b)=>`<td class="num ${b>a?'warn':''}">${b>a?'+':''}${yen(b-a)}</td>`;
+  const mr=G.map((g,k)=>{ const x=g.x, qty=g.L.reduce((a,y)=>a+(y.qty||0),0), a=g.L.reduce((s,y)=>s+(y.amount||0),0), b=g.L.reduce((s,y)=>s+matLineAmt(y,j),0), own=x.sel?matPriceOf(x):(x.price||0)*rate, f=x.sel||x.off?null:pxFind(x), amb=f?f.amb:[];
+    const how=x.sel==='__up'?oc('hand'):x.sel?oc('own',x.from||'請求書の単価'):amb.length?'<span class="warn">要確認</span>':rate!==1?oc('own',`×${pc}%`):oc('src','そのまま');
+    return `<tr data-cm="${k}"><td><strong>${esc(x.name)}</strong>${x.spec?`<span class="u" style="display:block;white-space:normal">${esc(x.spec)}</span>`:''}${many?`<span class="u" style="display:block;font-size:11px;white-space:normal">${esc([...g.T].join('・'))}</span>`:''}</td>
+      <td class="num">${(Math.round(qty*1000)/1000).toLocaleString('ja-JP')} ${esc(x.unit)}</td><td class="num cA">${yen(x.price)}</td><td class="num cA">${yen(a)}</td>
+      <td class="num cJ"><input class="cmP" value="${r1(own)}" inputmode="decimal" style="width:92px;text-align:right" aria-label="自社の単価"></td><td class="num cJ" style="white-space:nowrap"><input class="cmR" value="${x.price>0?mPct(own/x.price):''}" inputmode="decimal" style="width:64px;text-align:right" aria-label="ATLUSの何パーセントか"${x.price>0?'':' disabled'}> %</td><td class="num cJ"><strong>${yen(b)}</strong></td>${dif(a,b)}
+      <td style="white-space:normal">${how} <button type="button" class="btn cmF" style="padding:0 8px;min-height:28px;font-size:12px">単価表から選ぶ</button>${(x.sel&&!x.auto)||x.off?` <button type="button" class="btn cmB" style="padding:0 8px;min-height:28px;font-size:12px">自動に戻す</button>`:''}${amb.length?`<div style="margin-top:4px;display:flex;flex-wrap:wrap;gap:4px">${amb.map(p=>`<button type="button" class="btn cmA" data-p="${esc(p.id)}" style="padding:0 8px;min-height:28px;font-size:12px">${yen(p.net*(mFac(x.unit,p.unit)||1))}円　${esc(p.sup)} ${esc(p.name)} ${esc(p.spec||'')}</button>`).join('')}</div>`:''}</td></tr>` }).join('')
+    +noMat.map(r=>`<tr><td><strong>${esc(r.t.kind)}</strong><span class="u" style="display:block">材料の内訳なし。② の表の材料単価で計算</span></td><td class="num">${fmt(r.q)} ${esc(r.u)}</td><td class="num cA">—</td><td class="num cA">—</td><td class="num cJ">${yen(r.mat/(r.q||1))}</td><td class="cJ"></td><td class="num cJ"><strong>${yen(r.mat)}</strong></td><td></td><td></td></tr>`).join('');
+  const sA=G.reduce((s,g)=>s+g.L.reduce((a,y)=>a+(y.amount||0),0),0), sJ=rows.reduce((s,r)=>s+(r.mat||0),0), md0=S.manDay||28000, lr=rateRaw(j,'lab');
+  let wA=0,wJ=0; const wr=rows.map(r=>{ const la=srcSum(r.t,'労務'), ma=srcSum(r.t,'機械'), ln=(r.t.mat||[]).filter(x=>x.kind==='労務').reduce((a,x)=>a+(x.qty||0),0), byR=la>0&&lr>0; wA+=la+ma; wJ+=r.labor+r.mach; if(!(la||ma||r.labor||r.mach)) return '';
+    return `<tr><td rowspan="2"><strong>${esc(r.t.kind)}</strong></td><td>人件費</td><td class="num cA">${la?yen(la):'—'}<span class="u" style="display:block">${la&&ln?`${fmt(ln)}人工・平均 ${yen(la/ln)}円`:''}</span></td><td class="num cJ"><strong>${yen(r.labor)}</strong><span class="u" style="display:block">${byR?`ATLUS × ${mPct(lr)}%`:`${fmt(r.manDays)}人工 × ${yen(md0)}円`}</span></td>${la?dif(la,r.labor):'<td></td>'}<td class="u" style="white-space:normal">${byR?'上の「人件費」の率で計算':'自社の人日単価で計算（メニュー →「データ・設定」で変更）'}</td></tr>
+      <tr><td>機械・車両</td><td class="num cA">${ma?yen(ma):'—'}</td><td class="num cJ"><strong>${yen(r.mach)}</strong></td>${ma?dif(ma,r.mach):'<td></td>'}<td class="u" style="white-space:normal">${leaseOn(r.t)?'選んだリース料で計算':r.b&&r.b.mach>0?`② の表の ${yen(r.b.mach)}円／日で計算`:ma?'設計書の金額のまま':'—'} <button type="button" class="btn" data-cmm="${esc(r.t.id)}" style="padding:0 8px;min-height:28px;font-size:12px">リース料で選ぶ</button></td></tr>` }).join('');
+  return `<section class="sec sec4"><h3>4．${j.atlas&&!j.atlas.kouji?'ATLUS（市場単価）':'設計書の単価'}と自社の単価</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;margin:0 0 10px;padding:10px 12px;border-radius:6px;background:var(--cJ)"><span><strong>材料</strong>　単価表に無いものは ${j.atlas&&!j.atlas.kouji?'ATLUS':'設計書'} × <input id="cmpR" value="${pc}" inputmode="decimal" style="width:64px;text-align:right" aria-label="材料をATLUSの何パーセントにするか"> %</span><span><strong>人件費</strong>　${j.atlas&&!j.atlas.kouji?'ATLUS':'設計書'} × <input id="cmpL" value="${lr>0?mPct(lr):''}" placeholder="空欄" inputmode="decimal" style="width:64px;text-align:right" aria-label="人件費をATLUSの何パーセントにするか"> %<span class="u">　空欄なら 人工 × 自社の人日単価 ${yen(md0)}円</span></span><span class="u">この案件だけに効きます</span></div>
+    ${G.length||noMat.length?`<div class="ttw"><table class="tt" id="cmpMat" style="min-width:1080px"><thead><tr><th rowspan="2">材料</th><th rowspan="2" class="num">数量</th><th colspan="2" class="cA" style="text-align:center">${SL}</th><th colspan="3" class="cJ" style="text-align:center">自社の単価（直せます）</th><th rowspan="2" class="num">差（円）</th><th rowspan="2">単価の決め方</th></tr><tr><th class="num cA">単価</th><th class="num cA">金額</th><th class="num cJ">単価</th><th class="num cJ">${j.atlas&&!j.atlas.kouji?'ATLUS':'設計書'}の何%</th><th class="num cJ">金額</th></tr></thead><tbody>${mr}</tbody>
+      <tfoot><tr><td>材料 計</td><td></td><td></td><td class="num">${yen(sA)}</td><td></td><td></td><td class="num">${yen(sJ)}</td><td class="num">${yen(sJ-sA)}</td><td></td></tr></tfoot></table></div>`:''}
+    ${wr?`<div class="ttw" style="margin-top:14px"><table class="tt" id="cmpWork" style="min-width:860px"><thead><tr><th>工種</th><th></th><th class="num cA">${SL}</th><th class="num cJ">自社</th><th class="num">差（円）</th><th>自社の決め方</th></tr></thead><tbody>${wr}</tbody><tfoot><tr><td>人件費・機械 計</td><td></td><td class="num">${yen(wA)}</td><td class="num">${yen(wJ)}</td><td class="num">${yen(wJ-wA)}</td><td></td></tr></tfoot></table></div>`:''}
+    <p class="u" style="margin:6px 0 0;white-space:normal">自社の単価を直すと、上の「1．設計書の工種」の材料・原価・粗利にすぐ効きます。単価の欄を空にすると自動（単価表、無ければ率）に戻ります。赤い差は、自社のほうが高いものです。${j.atlas&&!j.atlas.kouji?'軽油と機械の運転手は「機械・車両」に入れて数えているので、材料と人件費の計は、下の参考の表と少し違います（全部の計は同じです）。':''}</p></section>`; }
+function bindCmp(j,re){ const G=cmpGroups(j), all=(g,f)=>{g.L.forEach(f); re()}, auto=x=>{ pxClear(x); delete x.off; if(j.demo) return; const f=pxFind(x); if(f.p) pxSet(x,f.p,true) };
+  const hand=(x,v)=>{ pxClear(x); delete x.off; x.sel='__up'; x.up=String(v) };
+  [['cmpR','matR'],['cmpL','labR']].forEach(([id,k])=>{ const e=$(id); if(e) e.onchange=()=>{ const v=pf(e.value); j[k]=v>0?v/100:''; re() } });
+  document.querySelectorAll('#cmpMat tr[data-cm]').forEach(tr=>{ const g=G[+tr.dataset.cm], q=s=>tr.querySelector(s); if(!g) return;
+    q('.cmP').onchange=e=>{ const v=pf(e.target.value); all(g,x=>v>0?hand(x,v):auto(x)) };
+    q('.cmR').onchange=e=>{ const v=pf(e.target.value); all(g,x=>v>0&&x.price>0?hand(x,Math.round(x.price*v/10)/10):auto(x)) };
+    q('.cmF').onclick=()=>openPick({title:g.x.name+'：自社の単価を選ぶ（単位が同じもの）',kinds:['材料'],unit:g.x.unit,onPick:r=>all(g,x=>pxSet(x,r.price))});
+    if(q('.cmB')) q('.cmB').onclick=()=>all(g,auto);
+    tr.querySelectorAll('.cmA').forEach(b=>b.onclick=()=>{ const p=(S.matPrices||[]).find(p=>p.id===b.dataset.p); if(p) all(g,x=>pxSet(x,p)) }) });
+  document.querySelectorAll('[data-cmm]').forEach(b=>b.onclick=()=>{ V.machOpen[b.dataset.cmm]=true; re(); const d=[...document.querySelectorAll('details[data-mach]')].find(d=>d.dataset.mach===b.dataset.cmm); if(d) d.scrollIntoView({block:'center'}) }); }
+
 // ---------- ATLUS 労材機 と 自社実行予算 の並び ----------
 function atlasPanel(j,rows){
   const A=j.atlas, T=A.totals;
@@ -928,7 +987,7 @@ function atlasPanel(j,rows){
   const dk=dks.map(b=>`<details><summary>${esc(b.no)}　${esc(b.name)}${b.base?`（${fmt(b.base.qty)}${esc(b.base.unit)}当り${b.unitPrice?'：'+yen(b.unitPrice)+'円/'+esc(b.base.unit):''}）`:''}</summary>
     ${b.base?`<p class="u" style="margin:2px 0">下の数量と金額は ${fmt(b.base.qty)}${esc(b.base.unit)} 当りです</p>`:''}<table class="tt atl" style="min-width:0;max-width:1080px">${atHead('名称・規格',1)}<tbody>${b.items.map(x=>`<tr><td>${esc(x.name)}</td><td class="num">${q3(x.qty)} ${esc(x.unit)}</td><td class="num">${x.price!=null?yen(x.price):''}</td><td class="num">${yen(x.amt)}</td><td class="u">${esc(x.note||'')}</td></tr>`).join('')}</tbody></table></details>`).join('');
   if(!atDirect&&!nin) return `<h3>参考：ATLUS NEXT の代価表</h3><p class="note">取り込んだExcelに数量調書（労材機集計表）のシートが無いので、ATLUSの集計と自社実行予算の比較は出していません。人工と材料は代価表から拾っています。</p><details><summary>代価表（${dks.length}件）</summary>${dk}</details>`;
-  return `<h3>参考：ATLUS NEXT の労材機集計と自社実行予算</h3>
+  return `<h3>参考：ATLUS NEXT の元の数字（見るだけ）</h3>
   <p class="note">左＝ATLUSの積算（官の歩掛×単価）、右＝自社（日当り施工量×人数→人日×人日単価＋台帳の材料単価）。人工（人日）同士で比べられます。</p>
   <div class="ttw"><table class="tt" style="min-width:760px"><thead><tr><th style="min-width:190px">区分</th><th class="num" style="text-align:right">ATLUSの積算<span class="u" style="display:block">設計書の金額（円）</span></th><th class="num" style="text-align:right">自社の原価<span class="u" style="display:block">上の ③ の小計（円）</span></th><th class="num" style="text-align:right">差（円）<span class="u" style="display:block">自社－ATLUS</span></th><th>備考</th></tr></thead><tbody>
     ${line('材料費',T['材料費']||0,sum('mat'),'自社＝数量×単価表の単価（無い材料は取込元×掛け率）')}
@@ -939,9 +998,9 @@ function atlasPanel(j,rows){
   <div class="fg" style="margin-top:8px"><div class="f">ATLUSの人工<strong style="font-size:18px">${fmt(Math.round(nin*10)/10)} 人日</strong></div>
     <div class="f">自社の人日（日数×人数）<strong style="font-size:18px">${myMan} 人日</strong></div>
     <div class="f">差<strong style="font-size:18px" class="${myMan>nin?'warn':''}">${myMan>nin?'+':''}${fmt(Math.round((myMan-nin)*10)/10)} 人日</strong></div></div>
-  <details><summary>材料費の内訳（ATLUS）</summary>${atTbl('材料の名称・規格',['材料費'],'材料費')}</details>
-  <details><summary>人件費の内訳（ATLUS）</summary>${atTbl('職種',['人件費'],'人件費')}</details>
-  <details><summary>機械損料・賃料の内訳（ATLUS）</summary>${atTbl('機械の名称・規格',['機械損料','機械賃料'],'機械損料・賃料')}</details>
+  <details><summary>ATLUSの材料費の内訳（市場単価・見るだけ）</summary>${atTbl('材料の名称・規格',['材料費'],'材料費')}</details>
+  <details><summary>ATLUSの人件費の内訳（市場単価・見るだけ）</summary>${atTbl('職種',['人件費'],'人件費')}</details>
+  <details><summary>ATLUSの機械損料・賃料の内訳（市場単価・見るだけ）</summary>${atTbl('機械の名称・規格',['機械損料','機械賃料'],'機械損料・賃料')}</details>
   <details><summary>代価表（${dks.length}件）</summary>${dk}</details>`;
 }
 
@@ -1499,7 +1558,7 @@ const HELP={
      ['日付・班の詳細編集','工種ごとの開始日・終了日・人数・担当監督・固定を直接編集する画面を開く'],
      ['この案件を削除','案件ごと消す（戻せない）'],
      ['着手予定（工程の開始見込み）','この日より前には工程を置かない。入れると最初の工種がこの日から始まり、以降が詰め直される'],['→ ② 歩掛りを確認','次の画面へ']]},
- mst:{t:'② 歩掛り：工種ごとの「1班1日の施工量」と単価',p:'既定ではこの案件で使う工種だけ表示。歩掛りの初期値はR7土木工事標準積算基準書（共通編）の日当り施工量で、出所欄にページ記号を入れています。実績を記録すると「採用値」が実績の中央値に変わり、工程と実行予算に効きます。「官 日当り」はATLUSの代価表の人工を1班の人数で割った参考値。',
+ mst:{t:'② 歩掛り：この工事が何日かかるかを確かめる',p:'上の表は、この工事の工種ごとの日数です。下の表は、その元になる歩掛りと単価で、直すときだけ開きます。歩掛りの初期値はR7土木工事標準積算基準書（共通編）の日当り施工量で、出所欄にページ記号を入れています。実績を記録すると「採用値」が実績の中央値に変わり、工程と実行予算に効きます。「官 日当り」はATLUSの代価表の人工を1班の人数で割った参考値。',
   b:[['全工種（マスタ全体）を表示','この案件にない工種も含めて全部出す。新しい工種を足すときはこちら'],['工種を追加','マスタに新しい工種を作る（名前・単位・歩掛・標準人数・機械日額・単価・出所を入れる）'],['標準人数','歩掛りが前提にしている作業員数。現場の人数がこれと違えば日数が人数比で変わる'],['実績','その工種の実績点の一覧（消せる）'],['保存して工程・予算に反映','表の変更を保存し、全案件の日数・予算を計算し直す。数字を直すとボタンが赤く点滅する＝まだ反映されていない合図'],['×','その工種をマスタから消す']]},
  bud:{t:'③ 実行予算：見積の前に積み上げる「実行予定予算」',p:'1．設計書の工種（直接工事費）、2．設計書にない任意項目、3．経費と粗利 の順に積み上げます。歩掛りは2段階で、ATLUSの人工があればATLUS、無ければ標準積算（実績があれば実績の中央値）。現場管理費＝法定福利費（見積書の労務費×16%）＋建退共（延べ人数×320円×加入率80%）、諸経費＝直接工事費×％（調整しろ）、安全衛生経費＝見積書の労務費×10%（諸経費の内数）。16%・10%は見積書に出す値なので、粗利込みの労務費に掛けます。取込元（ATLUS・見積書）がある案件の直接工事費は取込元と同額で、粗利は見積金額－原価の結果。取込元が無い案件は原価÷(1－粗利率)。最後に万円未満を切り捨てた額が実行予定予算で、④ 見積 の工事金額と同じになります。',
   b:[['工種・数量を直す','①設計書に戻る'],['人数（入力欄）','この工種に付ける作業員数。変えると日数と原価が変わる'],['歩掛りの出所','ATLUSの人工がある工種だけ、ATLUSと標準積算を切り替えられる'],['項目を追加','設計書にない項目を1行足す（直人・材料費・機械費）'],['入れ忘れていませんか？','まだ入っていない項目の候補。押すと表に足す。×はこの案件では不要の印'],['粗利（％）','取込元の金額がある案件は自動（見積金額＝取込元の金額、粗利は結果）。数字を入れると 見積金額＝原価÷(1－粗利率) に切り替わる'],['取込元の金額に合わせる（自動に戻す）','手入力の粗利率をやめ、見積金額を取込元の金額に戻す'],['→ ④ 見積へ','次の画面へ']]},
@@ -2338,7 +2397,7 @@ function bindAppr(j){ const re=()=>{save();render()};
   if($('aReject')) $('aReject').onclick=()=>openApprove(j,'reject');
   if($('aCancel')) $('aCancel').onclick=()=>openApprove(j,'cancel'); }
 // 確定・承認のあとは、③ の入力欄を動かせなくする
-function lockBudget(j){ if(!apprLocked(j)) return; document.querySelectorAll('#main table input,#main table select,#main table button,#oAdd,#pxDo,[data-fadd],[data-fno],#fReset,#pAuto').forEach(x=>{x.disabled=true; x.title='確定済みのため動かせません（直すときは「確定を取り消して直す」）'}); }
+function lockBudget(j){ if(!apprLocked(j)) return; document.querySelectorAll('#main table input,#main table select,#main table button,#oAdd,#pxDo,#cmpR,#cmpL,[data-fadd],[data-fno],#fReset,#pAuto').forEach(x=>{x.disabled=true; x.title='確定済みのため動かせません（直すときは「確定を取り消して直す」）'}); }
 
 // ---------- 材料単価（扇屋の仕入請求書から）と、③ 実行予算での単価の選択 ----------
 const mPct=v=>Math.round(v*1000)/10;
@@ -2534,7 +2593,7 @@ function matPanel(r,j){ const t=r.t, M=(t.mat||[]); if(!M.length) return ''; con
       <td style="text-align:left">${x.sel==='__up'?oc('hand'):x.sel?oc('own',x.from||'請求書の単価'):need?`<span class="warn" data-need="1">要確認</span>`:rate!==1?oc('own','掛け率'):oc('src')} <select class="msel" style="max-width:520px"><option value="">取込元の単価 ${yen(x.price)}円${rate!==1?' × '+mPct(rate)+'% ＝ '+yen(Math.round(x.price*rate))+'円':''}</option>${cur&&!cs.some(c=>c.p.id===cur.id)?opt(cur):x.sel&&x.sel!=='__up'&&!cur?`<option value="${esc(x.sel)}" selected>${yen(matPriceOf(x))}円　選んだときの単価</option>`:''}${cs.map(c=>opt(c.p)).join('')}<option value="__find">検索して選ぶ…</option><option value="__up"${x.sel==='__up'?' selected':''}>手入力</option></select>${need?`<span class="u" style="display:block">値段の違う候補が${pf0.amb.length}つあります。選ぶまでは取込元の単価${rate!==1?' × '+mPct(rate)+'%':''}で計算します。</span>`:''}${x.sel==='__up'?` <input class="mup" value="${esc(x.up||'')}" style="width:90px" inputmode="decimal">円`:''}${!cs.length&&!x.sel?' <span class="u">単価表に候補なし</span>':''}</td>
       <td class="num">${x.sel?'<strong>'+yen(matLineAmt(x,j))+'</strong>':yen(matLineAmt(x,j))}</td></tr>`};
   return `<details data-mat="${esc(t.id)}"${V.matOpen[t.id]?' open':''} style="margin-top:2px"><summary class="u" style="cursor:pointer">材料の内訳（${mats.length}行。単価表で差し替え ${auto}行・選択済み ${chosen-auto}行${amb?'・<span class="warn">要確認 '+amb+'行</span>':''}・残り ${mats.length-chosen-amb}行${rate!==1?'は取込元×'+mPct(rate)+'%':''}${diff?`、取込元との差 ${diff>0?'+':''}${yen(diff)}円`:''}）</summary>
-    <table style="margin:4px 0 6px;font-size:12px"><thead><tr><th>品名・規格（取込元）</th><th>数量</th><th>単位</th><th>取込元単価</th><th>使う単価（単価表から選ぶ）</th><th>金額</th></tr></thead><tbody>${M.map(row).join('')}</tbody></table></details>`; }
+    <table style="margin:4px 0 6px;font-size:12px"><thead><tr><th>品名・規格（取込元）</th><th>数量</th><th>単位</th><th>${cmpSrc(j)}</th><th>自社の単価（選ぶ）</th><th>金額</th></tr></thead><tbody>${M.map(row).join('')}</tbody></table></details>`; }
 function matBar(j){ const P=S.matPrices||[], last=P.map(p=>String(p.date||'')).sort().pop()||'', has=j.tasks.some(t=>(t.mat||[]).length);
   return `${rateBar(j,has)}
   <p class="note" id="matBar">単価表：${P.length?`材料 ${P.length}件（いちばん新しい日付 ${esc(last)}）`:'まだ読み込まれていません'}${(S.leases||[]).length?`・リースの機械 ${S.leases.length}件`:''}　<button type="button" class="btn" id="mLoad">単価表のExcelを読み込む</button>${P.some(p=>p.src)&&has&&!j.demo?` <button type="button" class="btn" id="pxDo">この案件の材料を単価表で差し替える</button>`:''}${(c=>c.auto||c.amb?`<br>この案件の材料 ${c.all}行：単価表で差し替え ${c.auto}行／自分で選んだ ${c.hand}行／${c.amb?`<strong class="warn">要確認 ${c.amb}行</strong>`:'要確認 0行'}／単価表に無い ${c.rest}行（取込元×${mPct(matRateOf(j))}%）`:'')(pxCount(j))}<input type="file" id="mFile" accept=".xlsx,.xls" style="display:none"></p>`; }
@@ -2552,7 +2611,7 @@ function bindMat(j){ const re=()=>{save();render()};
     if(G) G.onchange=e=>{const s=e.target.value.trim(), v=pf(s); S.bud[RK[k][0]]=s===''||!(v>0)?'':v/100; re()};
     if(J) J.onchange=e=>{const s=e.target.value.trim(), v=pf(s); j[RK[k][1]]=s===''||!(v>0)?'':v/100; re()}; });
   if($('pxDo')) $('pxDo').onclick=()=>{ const n=pxApply(j), c=pxCount(j); re(); alert(`単価表で ${n}行を差し替えました。\n要確認 ${c.amb}行・単価表に無い ${c.rest}行（取込元×${mPct(matRateOf(j))}%）`) };
-  bindMach(j,re);
+  bindMach(j,re); bindCmp(j,re);
   if($('mLoad')) $('mLoad').onclick=()=>$('mFile').click();
   if($('mFile')) $('mFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const n=await priceImport(f), sh=shareOn()?'共有スプレッドシートにも保存されます。':''; if(n.inv) alert(`材料単価を ${n.inv}件 読み込みました。${sh}`); else { const J=S.jobs.filter(x=>!x.demo&&!apprLocked(x)&&x.tasks.some(t=>(t.mat||[]).length)); const msg=`読み込みました（単価表 ${n.tbl}件・見積書の単価 ${n.quote}件・リースの機械 ${n.lease}件）。${sh}`; if((n.tbl||n.quote)&&J.length){ if(confirm(msg+`\n\n確定前の案件 ${J.length}件の材料も、いま単価表で差し替えますか？\n単価表に無い材料は取込元の単価の80%になります。自分で選んだ行と、確定・承認済みの案件は変わりません。`)) J.forEach(pxApply) } else alert(msg) } re() }catch(err){ alert(err.message||String(err)) } };
   document.querySelectorAll('details[data-mat]').forEach(d=>{ const t=j.tasks.find(x=>x.id===d.dataset.mat); if(!t) return;
